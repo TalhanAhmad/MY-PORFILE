@@ -1,4 +1,4 @@
-npm import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, CalendarBlank, Check, Code,
   Database, EnvelopeSimple, GithubLogo, LinkedinLogo, List, MapPin, Phone,
