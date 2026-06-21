@@ -201,7 +201,7 @@ function App() {
           <div className="portrait-panel" data-reveal><img src="/Talha.pic.jpeg" alt="Talha Ahmad Awan" /><span>Based in Pakistan · Working globally</span></div>
           <div className="about-copy" data-reveal>
             <span className="section-kicker">01 / About</span>
-            <h2>I’m Talha—an engineer who thinks like a <em>founder.</em></h2>
+            <h2>I’m Talha - An Engineer who Build  like a <em>Founder.</em></h2>
             <p>I partner with startups and growing teams to shape, build and ship products that are technically sound and genuinely useful. The goal is never just more code. It is a clearer product, a faster launch and a system your team can keep growing.</p>
             <div className="about-actions">
               <a className="button button-light" href="#contact">Start a conversation <ArrowUpRight /></a>
@@ -258,7 +258,7 @@ function App() {
 
       <section className="work section-light" id="work">
         <div className="content-wrap section-heading" data-reveal>
-          <div><span className="section-kicker dark-kicker">02 / Selected work</span><h2>Products built for the <em>real world.</em></h2></div>
+          <div><span className="section-kicker dark-kicker">Selected work </span><h2>Products built for the <em>real world.</em></h2></div>
           <div className="slider-controls">
             <button type="button" aria-label="Previous projects" onClick={() => setProjectIndex((index) => (index - 1 + projects.length) % projects.length)}><ArrowLeft /></button>
             <button type="button" aria-label="Next projects" onClick={() => setProjectIndex((index) => (index + 1) % projects.length)}><ArrowRight /></button>
