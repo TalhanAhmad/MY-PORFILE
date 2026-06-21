@@ -10,6 +10,9 @@ const projects = [
   { tag: 'SaaS · Operations', title: 'Gym Management', summary: 'Membership, attendance and daily operations brought into one clear, reliable workspace.', image: '/project-gym.png', link: 'https://gym-management-system-qog2.vercel.app/login', number: '02' },
   { tag: 'EdTech · SaaS', title: 'School Management', summary: 'A connected academic operations suite for records, attendance, certificates and WhatsApp notifications.', image: '/project-school.png', link: 'https://school-management-system-sand-seven.vercel.app/login', number: '03' },
   { tag: 'FinTech · Product', title: 'Apex App', summary: 'A secure investment platform for tracking transactions, managing portfolios and monitoring returns.', image: '/project-apex.png', link: 'https://admin.getapextoken.com/login', number: '04' },
+  { tag: 'Frontend · Authentication', title: 'Planto', summary: 'A polished, responsive authentication experience with a dreamy plant-inspired visual identity.', image: '/project-planto.png', link: 'https://planto-project-git-main-talha-ahmad.vercel.app/', number: '05' },
+  { tag: 'E-commerce · Food Delivery', title: 'Tomato Food Delivery', summary: 'A responsive food-ordering experience with menu discovery, dish browsing and a streamlined shopping journey.', image: '/project-tomato-food-delivery.png', link: 'https://food-delivery-app-git-main-talha-ahmad.vercel.app/', number: '06' },
+  { tag: '3D · Interactive Web', title: 'Spylt 3D Experience', summary: 'An immersive product website blending bold art direction, motion and interactive 3D storytelling.', image: '/project-spylt-3d.png', link: 'https://3-d-website-git-main-talha-ahmad.vercel.app/', number: '07' },
 ]
 
 const capabilities = [
@@ -43,6 +46,14 @@ const experience = [
     summary: 'Partnering directly with founders and teams to move from early product thinking to launched MVPs, SaaS platforms and operational automation.',
     focus: ['MVP delivery', 'SaaS platforms', 'AI automation'],
     signal: 'Founder partnerships',
+  },
+  {
+    period: '2022 — Present',
+    role: 'Tech Enthusiast',
+    company: 'Independent journey',
+    summary: 'What started as a vision became a mission. That realization shaped a purpose-driven journey to think bigger, build meaningful ideas and use technology to create lasting change.',
+    focus: ['Business mindset', 'Life-changing ideas', 'Development'],
+    signal: 'Vision into mission',
   },
 ]
 
@@ -123,13 +134,13 @@ function App() {
           </div>
           <div className="hero-main">
             <div className="hero-copy">
-              <p className="hero-overline hero-enter hero-enter-two">Talha Ahmad Awan · Full-stack engineer & co-founder</p>
+              <p className="hero-overline hero-enter hero-enter-two">Talha Ahmad Awan · Full Stack engineer & Co-founder</p>
               <h1 aria-label="I build full-stack products that earn real traction">
-                <span className="hero-title-line"><span>I build full-stack</span></span>
+                <span className="hero-title-line"><span>I build Full Stack</span></span>
                 <span className="hero-title-line"><span>products that earn</span></span>
                 <span className="hero-title-line hero-title-accent"><span>real traction.</span></span>
               </h1>
-              <p className="hero-summary hero-enter hero-enter-five">I help ambitious teams launch MVPs, AI agents and SaaS platforms with founder-level ownership—from product thinking to production code.</p>
+              <p className="hero-summary hero-enter hero-enter-five">I help ambitious teams launch MVPs, AI agents and SaaS platforms with founder level ownership from product thinking to production code.</p>
               <div className="hero-actions hero-enter hero-enter-six">
                 <a className="button hero-primary" href="#work">Explore selected work <ArrowDown weight="bold" /></a>
                 <a className="button hero-secondary" href="#contact">Start a project <ArrowUpRight weight="bold" /></a>
@@ -137,7 +148,7 @@ function App() {
             </div>
 
             <div className="hero-visual hero-enter hero-enter-four">
-              <a className="hero-feature" href={heroProject.link} target="_blank" rel="noreferrer" key={heroProject.title}>
+              <a className={`hero-feature ${heroProject.title === 'Planto' ? 'hero-feature-planto' : ''}`} href={heroProject.link} target="_blank" rel="noreferrer" key={heroProject.title}>
                 <img src={heroProject.image} alt={`${heroProject.title} product interface`} />
                 <span className="hero-feature-label">Live product</span>
                 <div className="hero-feature-copy">
@@ -166,15 +177,22 @@ function App() {
               </div>
             </div>
           </div>
-          <div className="hero-proof hero-enter hero-enter-six">
-            <div><strong>20+</strong><span>products and launches</span></div>
-            <div><strong>Full-stack</strong><span>strategy, design and engineering</span></div>
-            <div><strong>Weeks</strong><span>not months to first release</span></div>
-            <a className="round-link" href="#about" aria-label="Continue to about"><ArrowDown weight="bold" /></a>
+          <div className="hero-signal hero-enter hero-enter-six">
+            <div className="hero-signal-lead">
+              <span>Built for momentum</span>
+              <p>One senior partner for the thinking, building and shipping.</p>
+              <a className="hero-signal-link" href="#about">How I work <ArrowDown weight="bold" /></a>
+            </div>
+            <div className="hero-signal-metrics">
+              <article><small>Selected output</small><strong>20<sup>+</sup></strong><span>Products & launches</span></article>
+              <article><small>Range</small><strong>Full<em>—</em>stack</strong><span>Strategy to engineering</span></article>
+              <article><small>Typical pace</small><strong>In weeks,Not Months</strong><span>To first release</span></article>
+            </div>
           </div>
-        </div>
-        <div className="hero-marquee" aria-hidden="true">
-          <div><span>AI Agents</span><span>SaaS Platforms</span><span>MVP Development</span><span>Product Engineering</span><span>AI Agents</span><span>SaaS Platforms</span><span>MVP Development</span><span>Product Engineering</span></div>
+          <div className="hero-expertise hero-enter hero-enter-six" aria-label="Core expertise">
+            <span>Selected capabilities</span>
+            <div><small>AI Agents</small><small>SaaS Platforms</small><small>MVP Development</small><small>Product Engineering</small></div>
+          </div>
         </div>
       </section>
 
