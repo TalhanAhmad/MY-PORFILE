@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, CalendarBlank, Check, Code,
   Database, EnvelopeSimple, GithubLogo, LinkedinLogo, List, MapPin, Phone,
-  RocketLaunch, Sparkle, X,
+  RocketLaunch, Sparkle, Star, X,
 } from '@phosphor-icons/react'
 
 const projects = [
@@ -334,9 +334,46 @@ function App() {
         </div>
       </section>
 
+      <section className="testimonial section-light" aria-labelledby="testimonial-heading">
+        <div className="content-wrap testimonial-card" data-reveal>
+          <div className="testimonial-intro">
+            <span className="section-kicker">05 / Client review</span>
+            <h2 id="testimonial-heading">Trusted by people I <em>build with.</em></h2>
+            <div className="testimonial-rating" aria-label="5 out of 5 stars">
+              <div aria-hidden="true">
+                {Array.from({ length: 5 }, (_, index) => <Star key={index} weight="fill" />)}
+              </div>
+              <strong>5.0</strong>
+              <span>Verified client review</span>
+            </div>
+          </div>
+
+          <article className="testimonial-content">
+            <div className="testimonial-project">
+              <div>
+                <span>Completed project</span>
+                <strong>Full-Stack SaaS Platform Development</strong>
+              </div>
+              <img src="/project-planto.png" alt="SaaS platform interface from the reviewed project" />
+            </div>
+            <blockquote>
+              “Talha is a skilled developer with excellent communication and a professional approach. He was highly responsive throughout the project.”
+            </blockquote>
+            <div className="testimonial-footer">
+              <span>Endorsed by client</span>
+              <ul aria-label="Client endorsements">
+                <li>Reliable</li>
+                <li>Committed to quality</li>
+                <li>Solution oriented</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section className="contact section-dark" id="contact">
         <div className="content-wrap contact-top" data-reveal>
-          <div><span className="section-kicker">05 / Start a project</span><h2>Let’s build something <em>worth using.</em></h2></div>
+          <div><span className="section-kicker">06 / Start a project</span><h2>Let’s build something <em>worth using.</em></h2></div>
           <div className="contact-details">
             <a href="mailto:zablerkhanahmad@gmail.com"><EnvelopeSimple />zablerkhanahmad@gmail.com</a><a href="tel:+923170259926"><Phone />+92 317 025 9926</a><span><MapPin />Peshawar, Pakistan</span>
           </div>
