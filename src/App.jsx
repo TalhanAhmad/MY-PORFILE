@@ -13,6 +13,8 @@ const projects = [
   { tag: 'Frontend · Authentication', title: 'Planto', summary: 'A polished, responsive authentication experience with a dreamy plant-inspired visual identity.', image: '/project-planto.png', link: 'https://planto-project-git-main-talha-ahmad.vercel.app/', number: '05' },
   { tag: 'E-commerce · Food Delivery', title: 'Tomato Food Delivery', summary: 'A responsive food-ordering experience with menu discovery, dish browsing and a streamlined shopping journey.', image: '/project-tomato-food-delivery.png', link: 'https://food-delivery-app-git-main-talha-ahmad.vercel.app/', number: '06' },
   { tag: '3D · Interactive Web', title: 'Spylt 3D Experience', summary: 'An immersive product website blending bold art direction, motion and interactive 3D storytelling.', image: '/project-spylt-3d.png', link: 'https://3-d-website-git-main-talha-ahmad.vercel.app/', number: '07' },
+  { tag: 'EdTech · Medical Education', title: 'BASICS UK Academy', summary: 'An expert-led learning platform for PLAB, UKMLA, GMC registration and NHS career preparation.', image: '/project-basics-uk-academy.png', link: 'https://basics-uk-academy.vercel.app/', number: '08' },
+  { tag: 'Real Estate · Luxury Property', title: 'Luxe Realty', summary: 'A refined property discovery experience showcasing exceptional residences in sought-after locations.', image: '/project-luxe-realty.jpg', link: 'https://real-state-lsdx.vercel.app/', number: '09' },
 ]
 
 const capabilities = [
