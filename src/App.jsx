@@ -15,7 +15,13 @@ const projects = [
   { tag: '3D · Interactive Web', title: 'Spylt 3D Experience', summary: 'An immersive product website blending bold art direction, motion and interactive 3D storytelling.', image: '/project-spylt-3d.png', link: 'https://3-d-website-git-main-talha-ahmad.vercel.app/', number: '07' },
   { tag: 'EdTech · Medical Education', title: 'BASICS UK Academy', summary: 'An expert-led learning platform for PLAB, UKMLA, GMC registration and NHS career preparation.', image: '/project-basics-uk-academy.png', link: 'https://basics-uk-academy.vercel.app/', number: '08' },
   { tag: 'Real Estate · Luxury Property', title: 'Luxe Realty', summary: 'A refined property discovery experience showcasing exceptional residences in sought-after locations.', image: '/project-luxe-realty.jpg', link: 'https://real-state-lsdx.vercel.app/', number: '09' },
+  { tag: 'EdTech · Childcare Safety', title: 'Food Allergy Certified', summary: 'A trusted certification platform helping childcare centers create safer, allergy-aware environments for children and families.', image: '/project-food-allergy-certified.webp', link: 'https://archived-food.vercel.app/', number: '10', imageFit: 'contain' },
+  { tag: 'Healthcare · Professional Services', title: 'Dr. Izza Khan', summary: 'A calm, approachable digital practice for discovering therapy services and booking confidential consultations.', image: '/project-dr-izza-khan.png', link: 'https://doctor-d9w8.vercel.app/', number: '11', imageFit: 'contain' },
+  { tag: 'Social Impact · Job Platform', title: 'Social Circle', summary: 'A purpose-led careers platform connecting professionals with meaningful roles across the social sector.', image: '/project-social-circle.png', link: 'https://social-circle.net/', number: '12', imageFit: 'contain', heroImageStyle: 'selected-work' },
+  { tag: 'PropTech · SaaS', title: 'CashFlow Innovator', summary: 'An AI-enabled property operations workspace for managing residents, payments, teams and investment workflows.', image: '/project-cashflow-innovator.png', link: 'https://cashflowweb.vercel.app/', number: '13', imageFit: 'contain' },
 ]
+
+const heroProjects = projects.filter((project) => !['01', '03', '06'].includes(project.number))
 
 const capabilities = [
   { icon: Code, title: 'Product engineering', text: 'Responsive interfaces, robust APIs and thoughtful architecture—shipped as one coherent product.', list: ['React & Next.js', 'Node, Django & NestJS', 'TypeScript & REST APIs'] },
@@ -69,7 +75,7 @@ function App() {
   const [activeExperience, setActiveExperience] = useState(0)
   const [sent, setSent] = useState(false)
   const featuredProjects = useMemo(() => projects.map((_, index) => projects[(projectIndex + index) % projects.length]).slice(0, 2), [projectIndex])
-  const heroProject = projects[heroProjectIndex]
+  const heroProject = heroProjects[heroProjectIndex]
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -83,7 +89,7 @@ function App() {
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setHeroProjectIndex((index) => (index + 1) % projects.length)
+      setHeroProjectIndex((index) => (index + 1) % heroProjects.length)
     }, 5200)
     return () => window.clearInterval(timer)
   }, [])
@@ -150,7 +156,7 @@ function App() {
             </div>
 
             <div className="hero-visual hero-enter hero-enter-four">
-              <a className={`hero-feature ${heroProject.title === 'Planto' ? 'hero-feature-planto' : ''}`} href={heroProject.link} target="_blank" rel="noreferrer" key={heroProject.title}>
+              <a className={`hero-feature ${heroProject.title === 'Planto' ? 'hero-feature-planto' : ''} ${heroProject.imageFit === 'contain' ? 'hero-feature-contain' : ''} ${heroProject.heroImageStyle === 'selected-work' ? 'hero-feature-selected-preview' : ''}`} href={heroProject.link} target="_blank" rel="noreferrer" key={heroProject.title}>
                 <img src={heroProject.image} alt={`${heroProject.title} product interface`} />
                 <span className="hero-feature-label">Live product</span>
                 <div className="hero-feature-copy">
@@ -164,7 +170,7 @@ function App() {
                 <div><strong>4+ years</strong><span>shipping products</span></div>
               </div>
               <div className="hero-project-tabs" aria-label="Featured project selector">
-                {projects.map((project, index) => (
+                {heroProjects.map((project, index) => (
                   <button
                     className={heroProjectIndex === index ? 'is-active' : ''}
                     type="button"
@@ -173,7 +179,7 @@ function App() {
                     aria-pressed={heroProjectIndex === index}
                     onClick={() => setHeroProjectIndex(index)}
                   >
-                    {project.number}
+                    {String(index + 1).padStart(2, '0')}
                   </button>
                 ))}
               </div>
@@ -269,7 +275,7 @@ function App() {
         <div className="content-wrap project-grid" aria-live="polite">
           {featuredProjects.map((project) => (
             <a className="project-card" href={project.link} target="_blank" rel="noreferrer" key={`${project.title}-${projectIndex}`}>
-              <div className="project-image-wrap"><img src={project.image} alt={`${project.title} interface`} /></div>
+              <div className={`project-image-wrap ${project.imageFit === 'contain' ? 'project-image-contain' : ''}`}><img src={project.image} alt={`${project.title} interface`} /></div>
               <div className="project-meta"><span>{project.number}</span><div><small>{project.tag}</small><h3>{project.title}</h3><p>{project.summary}</p></div><ArrowUpRight /></div>
             </a>
           ))}
