@@ -111,6 +111,12 @@ function App() {
   const [compactShowcase, setCompactShowcase] = useState(false)
   const featuredProjects = useMemo(() => projects.map((_, index) => projects[(projectIndex + index) % projects.length]).slice(0, 2), [projectIndex])
   const heroProject = heroShowcaseProjects[heroProjectIndex]
+  const displayedHeroProjects = compactShowcase
+    ? [0, 1, 2].map((offset) => {
+        const originalIndex = (heroProjectIndex + offset) % heroShowcaseProjects.length
+        return { project: heroShowcaseProjects[originalIndex], originalIndex }
+      })
+    : heroShowcaseProjects.map((project, originalIndex) => ({ project, originalIndex }))
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -221,13 +227,13 @@ function App() {
             >
               <div className="hero-showcase-ambient" aria-hidden="true" />
               <div className="floating-projects" aria-label="Interactive project showcase">
-                {heroShowcaseProjects.map((project, index) => (
+                {displayedHeroProjects.map(({ project, originalIndex }, index) => (
                   <FloatingProjectCard
                     project={project}
                     index={index}
-                    active={heroProjectIndex === index}
-                    onActivate={() => setHeroProjectIndex(index)}
-                    key={project.title}
+                    active={heroProjectIndex === originalIndex}
+                    onActivate={() => setHeroProjectIndex(originalIndex)}
+                    key={compactShowcase ? `${project.title}-${index}` : project.title}
                   />
                 ))}
               </div>
