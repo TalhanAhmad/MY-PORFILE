@@ -22,6 +22,7 @@ const projects = [
 ]
 
 const heroProjects = projects.filter((project) => !['01', '03', '06'].includes(project.number))
+const heroShowcaseProjects = heroProjects.slice(0, 8)
 
 const capabilities = [
   { icon: Code, title: 'Product engineering', text: 'Responsive interfaces, robust APIs and thoughtful architecture—shipped as one coherent product.', list: ['React & Next.js', 'Node, Django & NestJS', 'TypeScript & REST APIs'] },
@@ -67,6 +68,37 @@ const experience = [
 
 const navItems = ['About', 'Work', 'Services', 'Contact']
 
+const projectStacks = {
+  'Gym Management': ['React', 'Node.js', 'PostgreSQL'],
+  'Apex App': ['React', 'FinTech', 'REST API'],
+  Planto: ['React', 'Authentication', 'Responsive UI'],
+  'Spylt 3D Experience': ['React', 'Three.js', 'GSAP'],
+  'BASICS UK Academy': ['React', 'EdTech', 'CMS'],
+  'Luxe Realty': ['React', 'Property Search', 'Responsive UI'],
+  'Food Allergy Certified': ['React', 'Certification', 'Accessibility'],
+  'Dr. Izza Khan': ['React', 'Healthcare', 'Booking'],
+}
+
+function FloatingProjectCard({ project, index, active, onActivate }) {
+  const size = index === 0 ? 'is-hero' : index < 4 ? 'is-medium' : 'is-small'
+
+  return (
+    <button
+      className={`floating-project-card ${size} ${active ? 'is-active' : ''}`}
+      type="button"
+      aria-label={`Feature ${project.title}`}
+      aria-pressed={active}
+      onMouseEnter={onActivate}
+      onFocus={onActivate}
+      onClick={onActivate}
+    >
+      <span className="floating-browser-bar"><i /><i /><i /><small>{project.title}</small></span>
+      <img src={project.image} alt={`${project.title} interface preview`} />
+      <strong>{project.title}</strong>
+    </button>
+  )
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [projectIndex, setProjectIndex] = useState(0)
@@ -74,8 +106,10 @@ function App() {
   const [activeCapability, setActiveCapability] = useState(0)
   const [activeExperience, setActiveExperience] = useState(0)
   const [sent, setSent] = useState(false)
+  const [animationsPaused, setAnimationsPaused] = useState(false)
+  const [showcaseHovered, setShowcaseHovered] = useState(false)
   const featuredProjects = useMemo(() => projects.map((_, index) => projects[(projectIndex + index) % projects.length]).slice(0, 2), [projectIndex])
-  const heroProject = heroProjects[heroProjectIndex]
+  const heroProject = heroShowcaseProjects[heroProjectIndex]
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -88,10 +122,18 @@ function App() {
   }, [])
 
   useEffect(() => {
+    if (animationsPaused || showcaseHovered) return undefined
     const timer = window.setInterval(() => {
-      setHeroProjectIndex((index) => (index + 1) % heroProjects.length)
+      setHeroProjectIndex((index) => (index + 1) % heroShowcaseProjects.length)
     }, 5200)
     return () => window.clearInterval(timer)
+  }, [animationsPaused, showcaseHovered])
+
+  useEffect(() => {
+    const handleVisibility = () => setAnimationsPaused(document.hidden)
+    handleVisibility()
+    document.addEventListener('visibilitychange', handleVisibility)
+    return () => document.removeEventListener('visibilitychange', handleVisibility)
   }, [])
 
   useEffect(() => {
@@ -142,64 +184,51 @@ function App() {
           </div>
           <div className="hero-main">
             <div className="hero-copy">
-              <p className="hero-overline hero-enter hero-enter-two">Talha Ahmad Awan · Full Stack engineer & Co-founder</p>
-              <h1 aria-label="I build full-stack products that earn real traction">
-                <span className="hero-title-line"><span>I build Full Stack</span></span>
-                <span className="hero-title-line"><span>products that earn</span></span>
-                <span className="hero-title-line hero-title-accent"><span>real traction.</span></span>
+              <p className="hero-overline hero-enter hero-enter-two">Independent product engineer · Full stack & AI</p>
+              <h1 aria-label="Building modern digital experiences">
+                <span className="hero-title-line"><span>Building</span></span>
+                <span className="hero-title-line"><span>modern digital</span></span>
+                <span className="hero-title-line hero-title-accent"><span>experiences.</span></span>
               </h1>
-              <p className="hero-summary hero-enter hero-enter-five">I help ambitious teams launch MVPs, AI agents and SaaS platforms with founder level ownership from product thinking to production code.</p>
+              <p className="hero-summary hero-enter hero-enter-five">I design and engineer focused digital products for ambitious teams—from early product thinking to polished, production-ready experiences.</p>
               <div className="hero-actions hero-enter hero-enter-six">
-                <a className="button hero-primary" href="#work">Explore selected work <ArrowDown weight="bold" /></a>
-                <a className="button hero-secondary" href="#contact">Start a project <ArrowUpRight weight="bold" /></a>
+                <a className="button hero-primary" href="#work">View projects <ArrowDown weight="bold" /></a>
+                <a className="button hero-secondary" href="https://www.linkedin.com/in/talhan-ahmad" target="_blank" rel="noreferrer">Resume <ArrowUpRight weight="bold" /></a>
               </div>
             </div>
 
-            <div className="hero-visual hero-enter hero-enter-four">
-              <a className={`hero-feature ${heroProject.title === 'Planto' ? 'hero-feature-planto' : ''} ${heroProject.imageFit === 'contain' ? 'hero-feature-contain' : ''} ${heroProject.heroImageStyle === 'selected-work' ? 'hero-feature-selected-preview' : ''}`} href={heroProject.link} target="_blank" rel="noreferrer" key={heroProject.title}>
-                <img src={heroProject.image} alt={`${heroProject.title} product interface`} />
-                <span className="hero-feature-label">Live product</span>
-                <div className="hero-feature-copy">
-                  <small>{heroProject.tag}</small>
-                  <strong>{heroProject.title}</strong>
-                  <span>View live project <ArrowUpRight weight="bold" /></span>
-                </div>
-              </a>
-              <div className="hero-person-card">
-                <img src="/Talha.pic.jpeg" alt="Talha Ahmad Awan" />
-                <div><strong>4+ years</strong><span>shipping products</span></div>
-              </div>
-              <div className="hero-project-tabs" aria-label="Featured project selector">
-                {heroProjects.map((project, index) => (
-                  <button
-                    className={heroProjectIndex === index ? 'is-active' : ''}
-                    type="button"
+            <div
+              className={`hero-showcase hero-enter hero-enter-four ${animationsPaused ? 'is-paused' : ''}`}
+              onPointerEnter={() => setShowcaseHovered(true)}
+              onPointerLeave={() => setShowcaseHovered(false)}
+            >
+              <div className="hero-showcase-ambient" aria-hidden="true" />
+              <div className="floating-projects" aria-label="Interactive project showcase">
+                {heroShowcaseProjects.map((project, index) => (
+                  <FloatingProjectCard
+                    project={project}
+                    index={index}
+                    active={heroProjectIndex === index}
+                    onActivate={() => setHeroProjectIndex(index)}
                     key={project.title}
-                    aria-label={`Show ${project.title}`}
-                    aria-pressed={heroProjectIndex === index}
-                    onClick={() => setHeroProjectIndex(index)}
-                  >
-                    {String(index + 1).padStart(2, '0')}
-                  </button>
+                  />
                 ))}
               </div>
+              <article className="showcase-feature" key={heroProject.title} aria-live="polite">
+                <div className="showcase-feature-copy">
+                  <div className="showcase-feature-label"><span>Featured project</span><small>{String(heroProjectIndex + 1).padStart(2, '0')} / 08</small></div>
+                  <h2>{heroProject.title}</h2>
+                  <p>{heroProject.summary}</p>
+                  <div className="showcase-stack" aria-label={`${heroProject.title} technology stack`}>
+                    {(projectStacks[heroProject.title] || ['React', 'Full Stack', 'Product Engineering']).map((technology) => <span key={technology}>{technology}</span>)}
+                  </div>
+                  <div className="showcase-actions">
+                    <a href={heroProject.link} target="_blank" rel="noreferrer">Live demo <ArrowUpRight weight="bold" /></a>
+                    <a href="https://github.com/TalhanAhmad" target="_blank" rel="noreferrer"><GithubLogo weight="bold" /> GitHub</a>
+                  </div>
+                </div>
+              </article>
             </div>
-          </div>
-          <div className="hero-signal hero-enter hero-enter-six">
-            <div className="hero-signal-lead">
-              <span>Built for momentum</span>
-              <p>One senior partner for the thinking, building and shipping.</p>
-              <a className="hero-signal-link" href="#about">How I work <ArrowDown weight="bold" /></a>
-            </div>
-            <div className="hero-signal-metrics">
-              <article><small>Selected output</small><strong>20<sup>+</sup></strong><span>Products & launches</span></article>
-              <article><small>Range</small><strong>Full<em>—</em>stack</strong><span>Strategy to engineering</span></article>
-              <article><small>Typical pace</small><strong>In weeks,Not Months</strong><span>To first release</span></article>
-            </div>
-          </div>
-          <div className="hero-expertise hero-enter hero-enter-six" aria-label="Core expertise">
-            <span>Selected capabilities</span>
-            <div><small>AI Agents</small><small>SaaS Platforms</small><small>MVP Development</small><small>Product Engineering</small></div>
           </div>
         </div>
       </section>
