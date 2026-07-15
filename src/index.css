@@ -331,8 +331,8 @@ footer > strong { display: block; margin: 0 0 -3.5vw; font-size: clamp(8rem, 22v
   .nav-cta { display: none; }
   .hero { padding-top: 7.5rem; }
   .hero-status > span { display: none; }
-  .hero-main { gap: 3.2rem; min-height: auto; padding: 3.5rem 0 2.5rem; }
-  .hero h1 { max-width: 43rem; font-size: clamp(3.75rem, 14vw, 6.8rem); }
+  .hero-main { gap: 2.8rem; min-height: auto; padding: 3.25rem 0 2rem; }
+  .hero h1 { max-width: 43rem; font-size: clamp(3.75rem, 12vw, 5.7rem); }
   .hero-summary { max-width: 36rem; font-size: .92rem; }
   .hero-showcase { min-height: auto; }
   .floating-projects { height: 22rem; }
@@ -383,25 +383,46 @@ footer > strong { display: block; margin: 0 0 -3.5vw; font-size: clamp(8rem, 22v
   .message-field { grid-column: 1; }
 }
 
+@media (max-width: 600px) {
+  .hero { padding: 6.8rem 0 3.5rem; }
+  .hero-status { padding-bottom: .85rem; font-size: .58rem; }
+  .hero-main { gap: 2.35rem; padding: 2.5rem 0 0; }
+  .hero-copy { padding-bottom: 0; text-align: left; }
+  .hero-overline { max-width: 20rem; margin-bottom: 1.15rem; font-size: .58rem; line-height: 1.55; }
+  .hero h1 { max-width: 25rem; font-size: clamp(3.05rem, 12vw, 4rem); line-height: .9; letter-spacing: -.07em; }
+  .hero-title-line { padding-bottom: .06em; }
+  .hero-summary { max-width: 31rem; margin: 1.25rem 0 0; font-size: .82rem; line-height: 1.65; }
+  .hero-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; margin-top: 1.45rem; }
+  .hero-actions .button { width: 100%; min-height: 3rem; padding: 0 .65rem; font-size: .72rem; }
+  .hero-showcase { width: 100%; }
+  .hero-showcase-ambient { inset: 0 4% 35%; opacity: .38; filter: blur(2.5rem); }
+  .floating-projects { height: 15.5rem; }
+  .floating-project-card { animation-duration: 30s; }
+  .floating-project-card:nth-child(n+4) { display: none; }
+  .floating-project-card.is-hero { z-index: 8; top: 2.6rem; left: calc(50% - 5.75rem); width: 11.5rem; height: 8.4rem; --card-rotate: -2deg; }
+  .floating-project-card.is-medium { width: 8.4rem; height: 6.15rem; }
+  .floating-project-card:nth-child(2) { z-index: 2; top: .35rem; right: 0; opacity: .58; --card-rotate: 7deg; }
+  .floating-project-card:nth-child(3) { z-index: 1; top: .35rem; left: 0; opacity: .5; --card-rotate: -7deg; }
+  .floating-project-card > strong { opacity: 1; transform: none; }
+  .floating-project-card.is-active { opacity: 1; }
+  .showcase-feature { min-height: 0; border-radius: .9rem; }
+  .showcase-feature-copy { padding: 1rem; }
+  .showcase-feature h2 { margin-top: .6rem; font-size: 1.3rem; }
+  .showcase-feature p { -webkit-line-clamp: 3; font-size: .68rem; }
+  .showcase-stack { gap: .3rem; margin-top: .7rem; }
+  .showcase-stack span { padding: .32rem .45rem; font-size: .5rem; }
+  .showcase-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; margin-top: .75rem; }
+  .showcase-actions a { justify-content: center; min-height: 2.5rem; padding: 0 .5rem; }
+}
+
 @media (max-width: 480px) {
-  .content-wrap { width: min(calc(100% - 1.2rem), 82rem); }
+  .content-wrap { width: min(calc(100% - 1.5rem), 82rem); }
   .nav-shell { width: calc(100% - 1rem); }
-  .hero h1 { font-size: clamp(3.25rem, 16vw, 4.3rem); }
+  .hero h1 { font-size: clamp(3rem, 12.5vw, 3.75rem); }
   .hero-overline { max-width: 18rem; line-height: 1.6; }
-  .hero-actions { align-items: stretch; flex-direction: column; }
   .hero-copy { text-align: left; }
   .hero-summary { margin-inline: 0; }
   .hero-actions { justify-content: flex-start; }
-  .floating-projects { height: 19rem; }
-  .floating-project-card:nth-child(n+5) { display: none; }
-  .floating-project-card.is-hero { width: 10.5rem; height: 7.7rem; }
-  .floating-project-card.is-medium { width: 8.8rem; height: 6.5rem; }
-  .floating-project-card:nth-child(1) { top: 28%; left: 25%; }
-  .floating-project-card:nth-child(2) { top: 2%; right: 0; }
-  .floating-project-card:nth-child(3) { top: 4%; left: 0; }
-  .floating-project-card:nth-child(4) { top: 58%; right: 0; }
-  .showcase-feature-copy { padding: 1.1rem; }
-  .showcase-feature h2 { font-size: 1.35rem; }
   .about-actions { align-items: stretch; flex-direction: column; }
   .button { width: 100%; }
   .social-row a { flex: 1; border-radius: 999px; }

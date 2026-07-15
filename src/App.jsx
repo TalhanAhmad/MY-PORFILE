@@ -108,6 +108,7 @@ function App() {
   const [sent, setSent] = useState(false)
   const [animationsPaused, setAnimationsPaused] = useState(false)
   const [showcaseHovered, setShowcaseHovered] = useState(false)
+  const [compactShowcase, setCompactShowcase] = useState(false)
   const featuredProjects = useMemo(() => projects.map((_, index) => projects[(projectIndex + index) % projects.length]).slice(0, 2), [projectIndex])
   const heroProject = heroShowcaseProjects[heroProjectIndex]
 
@@ -122,12 +123,20 @@ function App() {
   }, [])
 
   useEffect(() => {
-    if (animationsPaused || showcaseHovered) return undefined
+    if (animationsPaused || showcaseHovered || compactShowcase) return undefined
     const timer = window.setInterval(() => {
       setHeroProjectIndex((index) => (index + 1) % heroShowcaseProjects.length)
     }, 5200)
     return () => window.clearInterval(timer)
-  }, [animationsPaused, showcaseHovered])
+  }, [animationsPaused, showcaseHovered, compactShowcase])
+
+  useEffect(() => {
+    const media = window.matchMedia('(max-width: 600px)')
+    const syncShowcaseMode = () => setCompactShowcase(media.matches)
+    syncShowcaseMode()
+    media.addEventListener('change', syncShowcaseMode)
+    return () => media.removeEventListener('change', syncShowcaseMode)
+  }, [])
 
   useEffect(() => {
     const handleVisibility = () => setAnimationsPaused(document.hidden)
