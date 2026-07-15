@@ -101,6 +101,12 @@ em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
 .showcase-feature-label { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .showcase-feature-label span, .showcase-feature-label small { color: #858a94; font-size: .56rem; font-weight: 700; text-transform: uppercase; letter-spacing: .11em; }
 .showcase-feature-label span { color: var(--accent); }
+.showcase-feature-nav { display: flex; align-items: center; gap: .4rem; }
+.showcase-feature-nav small { margin-right: .25rem; }
+.showcase-feature-nav button { display: grid; place-items: center; width: 2rem; height: 2rem; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; padding: 0; color: #d9dce2; background: rgba(255,255,255,.035); cursor: pointer; transition: color .2s, border-color .2s, background .2s, transform .2s; }
+.showcase-feature-nav button:hover { border-color: var(--accent); color: var(--ink); background: var(--accent); transform: translateY(-1px); }
+.showcase-feature-nav svg { width: .8rem; height: .8rem; }
+.showcase-feature-content { animation: projectSwap .45s cubic-bezier(.2,.7,.2,1); }
 .showcase-feature h2 { margin: .7rem 0 .35rem; font-size: 1.5rem; font-weight: 600; letter-spacing: -.045em; }
 .showcase-feature p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-width: 36rem; margin: 0; color: #9ca1aa; font-size: .72rem; line-height: 1.55; }
 .showcase-stack { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }

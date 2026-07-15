@@ -170,6 +170,14 @@ function App() {
     window.location.href = `mailto:zablerkhanahmad@gmail.com?subject=${subject}&body=${body}`
   }
 
+  const showPreviousHeroProject = () => {
+    setHeroProjectIndex((index) => (index - 1 + heroShowcaseProjects.length) % heroShowcaseProjects.length)
+  }
+
+  const showNextHeroProject = () => {
+    setHeroProjectIndex((index) => (index + 1) % heroShowcaseProjects.length)
+  }
+
   return (
     <main>
       <header className="site-header">
@@ -223,17 +231,26 @@ function App() {
                   />
                 ))}
               </div>
-              <article className="showcase-feature" key={heroProject.title} aria-live="polite">
+              <article className="showcase-feature" aria-live="polite">
                 <div className="showcase-feature-copy">
-                  <div className="showcase-feature-label"><span>Featured project</span><small>{String(heroProjectIndex + 1).padStart(2, '0')} / 08</small></div>
-                  <h2>{heroProject.title}</h2>
-                  <p>{heroProject.summary}</p>
-                  <div className="showcase-stack" aria-label={`${heroProject.title} technology stack`}>
-                    {(projectStacks[heroProject.title] || ['React', 'Full Stack', 'Product Engineering']).map((technology) => <span key={technology}>{technology}</span>)}
+                  <div className="showcase-feature-label">
+                    <span>Featured project</span>
+                    <div className="showcase-feature-nav">
+                      <small>{String(heroProjectIndex + 1).padStart(2, '0')} / 08</small>
+                      <button type="button" onClick={showPreviousHeroProject} aria-label="Show previous featured project"><ArrowLeft weight="bold" /></button>
+                      <button type="button" onClick={showNextHeroProject} aria-label="Show next featured project"><ArrowRight weight="bold" /></button>
+                    </div>
                   </div>
-                  <div className="showcase-actions">
-                    <a href={heroProject.link} target="_blank" rel="noreferrer">Live demo <ArrowUpRight weight="bold" /></a>
-                    <a href="https://github.com/TalhanAhmad" target="_blank" rel="noreferrer"><GithubLogo weight="bold" /> GitHub</a>
+                  <div className="showcase-feature-content" key={heroProject.title}>
+                    <h2>{heroProject.title}</h2>
+                    <p>{heroProject.summary}</p>
+                    <div className="showcase-stack" aria-label={`${heroProject.title} technology stack`}>
+                      {(projectStacks[heroProject.title] || ['React', 'Full Stack', 'Product Engineering']).map((technology) => <span key={technology}>{technology}</span>)}
+                    </div>
+                    <div className="showcase-actions">
+                      <a href={heroProject.link} target="_blank" rel="noreferrer">Live demo <ArrowUpRight weight="bold" /></a>
+                      <a href="https://github.com/TalhanAhmad" target="_blank" rel="noreferrer"><GithubLogo weight="bold" /> GitHub</a>
+                    </div>
                   </div>
                 </div>
               </article>
