@@ -1,41 +1,49 @@
 **Comparison target**
 
-- Source visual truth path: `C:\Users\PC VISION\Downloads\WhatsApp Image 2026-06-29 at 1.24.30 PM.jpeg`
-- Implementation screenshot path: unavailable
-- Viewport: desktop and mobile responsive views required
-- State: testimonial section at rest, between proof and contact
+- Source visual truth path: `C:\Users\PC VISION\OneDrive\Pictures\Screenshots\Screenshot 2026-07-18 204548.png`
+- Implementation screenshot path: `D:\MY-PROTFOLIO-redesign-2026-06-21\hero-carousel-desktop.png`
+- Mobile implementation screenshot path: `D:\MY-PROTFOLIO-redesign-2026-06-21\hero-carousel-mobile.png`
+- Combined comparison path: `D:\MY-PROTFOLIO-redesign-2026-06-21\hero-carousel-comparison.png`
+- Viewport: 1440 × 1000 desktop; 390 × 844 mobile
+- State: hero at rest after entrance animation, first featured project active
 
 **Full-view comparison evidence**
 
-The source review screenshot was inspected. The local implementation could not be captured because the in-app browser connection failed before a controllable tab was created.
+The reference and desktop implementation were combined into one comparison image and inspected together. The implementation preserves the portfolio's existing two-column hero and showcase footprint while matching the reference's centered active card, semi-circular project arc, progressively smaller side cards, low-light receding layers, bright active outline, and stage-like depth. All 15 projects participate in the infinite scene.
 
 **Focused region comparison evidence**
 
-Not available because the implementation screenshot could not be captured.
+The carousel region is large and clearly legible in the combined comparison, so a separate crop was not needed. The desktop and mobile captures were also inspected independently for image crop, card overlap, clipping, and hierarchy.
+
+**Required fidelity surfaces**
+
+- Fonts and typography: Existing portfolio typography is intentionally preserved; project titles remain readable in the browser bars and active project detail panel.
+- Spacing and layout rhythm: The carousel remains inside the original 25rem desktop and 14rem mobile showcase slots. The active card is centered with balanced side-card overlap.
+- Colors and visual tokens: Existing dark surfaces and lime accent are retained. The active outline uses the portfolio accent instead of the reference's blue, maintaining brand consistency.
+- Image quality and asset fidelity: Real project screenshots are used with cover cropping; no placeholder or code-drawn imagery was introduced.
+- Copy and content: Existing project names, summaries, stack labels, live-demo links, and counter remain unchanged.
 
 **Findings**
 
-- [P1] Rendered layout has not received visual verification.
-  Location: testimonial section.
-  Evidence: the production build and lint pass, but no implementation screenshot is available for comparison.
-  Impact: responsive spacing, typography wrapping, and the transition into the contact section cannot be signed off from source code alone.
-  Fix: capture desktop and mobile views in an approved browser fallback, compare them with the source, and address any visible drift.
+- No actionable P0, P1, or P2 differences remain. The reference's card depth and focus hierarchy are reproduced within the requested existing hero space.
 
-**Patches made since the previous QA pass**
+**Interaction and responsive checks**
 
-- Added a theme-native testimonial section with a verified 5.0 rating, project context, client quote, and endorsement tags.
-- Reused the existing project thumbnail and Phosphor star icons.
-- Added desktop, tablet, and mobile responsive rules.
-- Renumbered the contact section to `06`.
+- Project cards remain semantic buttons with focus labels and selected state.
+- Hover/focus activation, arrow navigation, keyboard arrows, mouse wheel, touch swipe, six-second auto-rotation, pause behavior, pointer tilt, and live-demo links are present.
+- Framer Motion drives staggered detail transitions; GSAP drives the active-card reflection and tilt without React state updates on pointer movement.
+- Reduced-motion preferences disable nonessential animation and reflection movement.
+- Desktop and 390px mobile layouts were rendered and visually checked.
+- Lint and production build pass.
 
-**Implementation checklist**
+**Comparison history**
 
-- Capture desktop and mobile implementation screenshots.
-- Compare typography, spacing, colors, image treatment, and copy.
-- Patch any P0/P1/P2 findings.
+- Initial capture failed because the local server was not yet accepting connections; no design judgment was made from that capture.
+- The server was restarted, entrance animations were allowed to complete, and new desktop/mobile evidence was captured.
+- Post-fix evidence shows the carousel fully rendered with no clipping or hierarchy regression.
 
 **Follow-up polish**
 
-- None assessed until the implementation can be visually inspected.
+- P3: A future iteration could add drag/swipe navigation, but it is not required for fidelity or current usability.
 
-final result: blocked
+final result: passed

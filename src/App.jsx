@@ -1,4 +1,6 @@
-import { useEffect, useMemo, useState } from 'react'
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
+import { gsap } from 'gsap'
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, CalendarBlank, Check, Code,
   Database, EnvelopeSimple, GithubLogo, LinkedinLogo, List, MapPin, Phone,
@@ -23,8 +25,7 @@ const projects = [
   { tag: 'Fitness · Immersive Web', title: 'Spartan MMA Academy', summary: 'A high-impact training website for discovering combat programs, schedules and memberships, with a focused free-trial journey.', image: '/project-spartan-mma.png', link: 'https://spartans-omega.vercel.app/', number: '15' },
 ]
 
-const heroProjects = projects.filter((project) => !['01', '03', '06'].includes(project.number))
-const heroShowcaseProjects = heroProjects.slice(0, 8)
+const heroShowcaseProjects = projects
 
 const capabilities = [
   { icon: Code, title: 'Product engineering', text: 'Responsive interfaces, robust APIs and thoughtful architecture—shipped as one coherent product.', list: ['React & Next.js', 'Node, Django & NestJS', 'TypeScript & REST APIs'] },
@@ -83,25 +84,43 @@ const projectStacks = {
   'Spartan MMA Academy': ['Next.js', 'Fitness', 'Responsive UI'],
 }
 
-function FloatingProjectCard({ project, index, active, onActivate }) {
-  const size = index === 0 ? 'is-hero' : index < 4 ? 'is-medium' : 'is-small'
+const FloatingProjectCard = memo(function FloatingProjectCard({ project, position, active, onActivate, onPointerMove, onPointerLeave }) {
+  const distance = Math.abs(position)
+  const direction = Math.sign(position)
+  const style = {
+    '--arc-x': `${direction * (distance ? 170 + (distance - 1) * 92 : 0)}px`,
+    '--arc-y': `${Math.pow(distance, 1.45) * 13}px`,
+    '--arc-x-mobile': `${direction * (distance ? 96 + (distance - 1) * 48 : 0)}px`,
+    '--arc-y-mobile': `${Math.pow(distance, 1.35) * 8}px`,
+    '--arc-z': `${-distance * 115}px`,
+    '--arc-scale': Math.max(.42, 1 - distance * .14),
+    '--arc-opacity': Math.max(.06, 1 - distance * .2),
+    '--arc-blur': `${Math.min(10, distance * 1.4)}px`,
+    '--arc-rotate': `${-direction * Math.min(42, distance * 9)}deg`,
+    '--arc-z-index': 40 - distance,
+  }
 
   return (
     <button
-      className={`floating-project-card ${size} ${active ? 'is-active' : ''}`}
+      className={`floating-project-card ${active ? 'is-active' : ''}`}
+      data-position={position}
+      style={style}
       type="button"
       aria-label={`Feature ${project.title}`}
       aria-pressed={active}
       onMouseEnter={onActivate}
       onFocus={onActivate}
       onClick={onActivate}
+      onPointerMove={active ? onPointerMove : undefined}
+      onPointerLeave={active ? onPointerLeave : undefined}
     >
       <span className="floating-browser-bar"><i /><i /><i /><small>{project.title}</small></span>
-      <img src={project.image} alt={`${project.title} interface preview`} />
-      <strong>{project.title}</strong>
+      <img src={project.image} alt={`${project.title} interface preview`} loading={active ? 'eager' : 'lazy'} />
+      <span className="project-card-reflection" aria-hidden="true" />
+      <span className="project-card-caption"><small>{project.tag}</small><strong>{project.title}</strong><em>{project.year || '2026'}</em></span>
     </button>
   )
-}
+})
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -112,15 +131,19 @@ function App() {
   const [sent, setSent] = useState(false)
   const [animationsPaused, setAnimationsPaused] = useState(false)
   const [showcaseHovered, setShowcaseHovered] = useState(false)
+  const activeCardRef = useRef(null)
+  const touchStartRef = useRef(0)
+  const wheelLockRef = useRef(0)
   const [compactShowcase, setCompactShowcase] = useState(false)
   const featuredProjects = useMemo(() => projects.map((_, index) => projects[(projectIndex + index) % projects.length]).slice(0, 2), [projectIndex])
   const heroProject = heroShowcaseProjects[heroProjectIndex]
-  const displayedHeroProjects = compactShowcase
-    ? [0, 1, 2].map((offset) => {
-        const originalIndex = (heroProjectIndex + offset) % heroShowcaseProjects.length
-        return { project: heroShowcaseProjects[originalIndex], originalIndex }
-      })
-    : heroShowcaseProjects.map((project, originalIndex) => ({ project, originalIndex }))
+  const displayedHeroProjects = heroShowcaseProjects.map((project, originalIndex) => {
+    let position = originalIndex - heroProjectIndex
+    const midpoint = heroShowcaseProjects.length / 2
+    if (position > midpoint) position -= heroShowcaseProjects.length
+    if (position < -midpoint) position += heroShowcaseProjects.length
+    return { project, originalIndex, position }
+  })
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -136,7 +159,7 @@ function App() {
     if (animationsPaused || showcaseHovered || compactShowcase) return undefined
     const timer = window.setInterval(() => {
       setHeroProjectIndex((index) => (index + 1) % heroShowcaseProjects.length)
-    }, 5200)
+    }, 6000)
     return () => window.clearInterval(timer)
   }, [animationsPaused, showcaseHovered, compactShowcase])
 
@@ -188,6 +211,31 @@ function App() {
     setHeroProjectIndex((index) => (index + 1) % heroShowcaseProjects.length)
   }
 
+  const handleCarouselKeyDown = (event) => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); showPreviousHeroProject() }
+    if (event.key === 'ArrowRight') { event.preventDefault(); showNextHeroProject() }
+  }
+
+  const handleCarouselWheel = (event) => {
+    const now = Date.now()
+    if (now - wheelLockRef.current < 500 || Math.abs(event.deltaY) < 12) return
+    wheelLockRef.current = now
+    if (event.deltaY > 0) showNextHeroProject(); else showPreviousHeroProject()
+  }
+
+  const handleCardTilt = useCallback((event) => {
+    const card = event.currentTarget
+    activeCardRef.current = card
+    const rect = card.getBoundingClientRect()
+    const x = (event.clientX - rect.left) / rect.width - .5
+    const y = (event.clientY - rect.top) / rect.height - .5
+    gsap.to(card, { '--tilt-x': `${-y * 7}deg`, '--tilt-y': `${x * 9}deg`, '--light-x': `${(x + .5) * 100}%`, duration: .45, ease: 'power2.out', overwrite: true })
+  }, [])
+
+  const resetCardTilt = useCallback((event) => {
+    gsap.to(event.currentTarget, { '--tilt-x': '0deg', '--tilt-y': '0deg', '--light-x': '50%', duration: .65, ease: 'elastic.out(1, .5)', overwrite: true })
+  }, [])
+
   return (
     <main>
       <header className="site-header">
@@ -228,16 +276,30 @@ function App() {
               className={`hero-showcase hero-enter hero-enter-four ${animationsPaused ? 'is-paused' : ''}`}
               onPointerEnter={() => setShowcaseHovered(true)}
               onPointerLeave={() => setShowcaseHovered(false)}
+              onWheel={handleCarouselWheel}
+              onKeyDown={handleCarouselKeyDown}
+              onTouchStart={(event) => { touchStartRef.current = event.touches[0].clientX }}
+              onTouchEnd={(event) => {
+                const delta = event.changedTouches[0].clientX - touchStartRef.current
+                if (Math.abs(delta) > 42) { if (delta > 0) showPreviousHeroProject(); else showNextHeroProject() }
+              }}
+              tabIndex="0"
+              role="region"
+              aria-roledescription="3D project carousel"
+              aria-label="Featured projects. Use arrow keys, mouse wheel, or swipe to navigate."
             >
               <div className="hero-showcase-ambient" aria-hidden="true" />
+              <div className="carousel-particles" aria-hidden="true"><i /><i /><i /><i /><i /><i /></div>
               <div className="floating-projects" aria-label="Interactive project showcase">
-                {displayedHeroProjects.map(({ project, originalIndex }, index) => (
+                {displayedHeroProjects.map(({ project, originalIndex, position }) => (
                   <FloatingProjectCard
                     project={project}
-                    index={index}
+                    position={position}
                     active={heroProjectIndex === originalIndex}
                     onActivate={() => setHeroProjectIndex(originalIndex)}
-                    key={compactShowcase ? `${project.title}-${index}` : project.title}
+                    onPointerMove={handleCardTilt}
+                    onPointerLeave={resetCardTilt}
+                    key={project.title}
                   />
                 ))}
               </div>
@@ -246,22 +308,26 @@ function App() {
                   <div className="showcase-feature-label">
                     <span>Featured project</span>
                     <div className="showcase-feature-nav">
-                      <small>{String(heroProjectIndex + 1).padStart(2, '0')} / 08</small>
+                      <small>{String(heroProjectIndex + 1).padStart(2, '0')} / {String(heroShowcaseProjects.length).padStart(2, '0')}</small>
                       <button type="button" onClick={showPreviousHeroProject} aria-label="Show previous featured project"><ArrowLeft weight="bold" /></button>
                       <button type="button" onClick={showNextHeroProject} aria-label="Show next featured project"><ArrowRight weight="bold" /></button>
                     </div>
                   </div>
-                  <div className="showcase-feature-content" key={heroProject.title}>
-                    <h2>{heroProject.title}</h2>
-                    <p>{heroProject.summary}</p>
-                    <div className="showcase-stack" aria-label={`${heroProject.title} technology stack`}>
-                      {(projectStacks[heroProject.title] || ['React', 'Full Stack', 'Product Engineering']).map((technology) => <span key={technology}>{technology}</span>)}
-                    </div>
-                    <div className="showcase-actions">
-                      <a href={heroProject.link} target="_blank" rel="noreferrer">Live demo <ArrowUpRight weight="bold" /></a>
-                      <a href="https://github.com/TalhanAhmad" target="_blank" rel="noreferrer"><GithubLogo weight="bold" /> GitHub</a>
-                    </div>
-                  </div>
+                  <AnimatePresence mode="wait">
+                    <motion.div className="showcase-feature-content" key={heroProject.title} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: .38, ease: [0.16, 1, 0.3, 1] }}>
+                      <div className="showcase-title-row"><div><small>{heroProject.tag}</small><h2>{heroProject.title}</h2></div><strong>{heroProject.year || '2026'}</strong></div>
+                      <p>{heroProject.summary}</p>
+                      <div className="showcase-stack" aria-label={`${heroProject.title} technology stack`}>
+                        {(projectStacks[heroProject.title] || ['React', 'Full Stack', 'Product Engineering']).map((technology, index) => <motion.span initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .08 + index * .055 }} key={technology}>{technology}</motion.span>)}
+                      </div>
+                      <div className="showcase-features"><span>Responsive experience</span><span>Production-ready build</span></div>
+                      <div className="showcase-actions">
+                        <a href={heroProject.link} target="_blank" rel="noreferrer">Live demo <ArrowUpRight weight="bold" /></a>
+                        <a href="https://github.com/TalhanAhmad" target="_blank" rel="noreferrer"><GithubLogo weight="bold" /> GitHub</a>
+                        <a href="#work">View case study <ArrowDown weight="bold" /></a>
+                      </div>
+                    </motion.div>
+                  </AnimatePresence>
                 </div>
               </article>
             </div>
@@ -344,9 +410,6 @@ function App() {
               <div className="project-meta"><span>{project.number}</span><div><small>{project.tag}</small><h3>{project.title}</h3><p>{project.summary}</p></div><ArrowUpRight /></div>
             </a>
           ))}
-        </div>
-        <div className="content-wrap work-index" data-reveal>
-          {projects.map((project) => <a href={project.link} target="_blank" rel="noreferrer" key={project.title}><span>{project.number}</span><strong>{project.title}</strong><small>{project.tag}</small><ArrowUpRight /></a>)}
         </div>
       </section>
 
