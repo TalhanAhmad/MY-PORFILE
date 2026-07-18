@@ -19,6 +19,8 @@ const projects = [
   { tag: 'Healthcare · Professional Services', title: 'Dr. Izza Khan', summary: 'A calm, approachable digital practice for discovering therapy services and booking confidential consultations.', image: '/project-dr-izza-khan.png', link: 'https://doctor-d9w8.vercel.app/', number: '11', imageFit: 'contain' },
   { tag: 'Social Impact · Job Platform', title: 'Social Circle', summary: 'A purpose-led careers platform connecting professionals with meaningful roles across the social sector.', image: '/project-social-circle.png', link: 'https://social-circle.net/', number: '12', imageFit: 'contain', heroImageStyle: 'selected-work' },
   { tag: 'PropTech · SaaS', title: 'CashFlow Innovator', summary: 'An AI-enabled property operations workspace for managing residents, payments, teams and investment workflows.', image: '/project-cashflow-innovator.png', link: 'https://cashflowweb.vercel.app/', number: '13', imageFit: 'contain' },
+  { tag: 'Creative Agency · Brand Experience', title: 'Maison of Visuals', summary: 'A cinematic agency website presenting content strategy, production and social storytelling for global personal brands.', image: '/project-maison-of-visuals.png', link: 'https://client-0-2-678j.vercel.app/', number: '14' },
+  { tag: 'Fitness · Immersive Web', title: 'Spartan MMA Academy', summary: 'A high-impact training website for discovering combat programs, schedules and memberships, with a focused free-trial journey.', image: '/project-spartan-mma.png', link: 'https://spartans-omega.vercel.app/', number: '15' },
 ]
 
 const heroProjects = projects.filter((project) => !['01', '03', '06'].includes(project.number))
@@ -77,6 +79,8 @@ const projectStacks = {
   'Luxe Realty': ['React', 'Property Search', 'Responsive UI'],
   'Food Allergy Certified': ['React', 'Certification', 'Accessibility'],
   'Dr. Izza Khan': ['React', 'Healthcare', 'Booking'],
+  'Maison of Visuals': ['React', 'Creative Direction', 'Motion'],
+  'Spartan MMA Academy': ['Next.js', 'Fitness', 'Responsive UI'],
 }
 
 function FloatingProjectCard({ project, index, active, onActivate }) {
