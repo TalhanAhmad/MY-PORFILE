@@ -23,6 +23,8 @@ const projects = [
   { tag: 'PropTech · SaaS', title: 'CashFlow Innovator', summary: 'An AI-enabled property operations workspace for managing residents, payments, teams and investment workflows.', image: '/project-cashflow-innovator.png', link: 'https://cashflowweb.vercel.app/', number: '13', imageFit: 'contain' },
   { tag: 'Creative Agency · Brand Experience', title: 'Maison of Visuals', summary: 'A cinematic agency website presenting content strategy, production and social storytelling for global personal brands.', image: '/project-maison-of-visuals.png', link: 'https://client-0-2-678j.vercel.app/', number: '14' },
   { tag: 'Fitness · Immersive Web', title: 'Spartan MMA Academy', summary: 'A high-impact training website for discovering combat programs, schedules and memberships, with a focused free-trial journey.', image: '/project-spartan-mma.png', link: 'https://spartans-omega.vercel.app/', number: '15' },
+  { tag: 'SaaS · Lead Generation', title: 'Prospector', summary: 'A focused prospecting product designed to help teams discover, organize and act on their next sales opportunities.', image: '/project-prospector.svg', link: 'https://getprospector.vercel.app/', number: '16' },
+  { tag: 'Home Services · Renovation', title: 'Bath Reno', summary: 'A polished renovation website that helps homeowners explore bathroom transformations and start a project with confidence.', image: '/project-bath-reno.svg', link: 'https://www.bathreno.ie/', number: '17' },
 ]
 
 const heroShowcaseProjects = projects
@@ -82,6 +84,8 @@ const projectStacks = {
   'Dr. Izza Khan': ['React', 'Healthcare', 'Booking'],
   'Maison of Visuals': ['React', 'Creative Direction', 'Motion'],
   'Spartan MMA Academy': ['Next.js', 'Fitness', 'Responsive UI'],
+  Prospector: ['React', 'SaaS', 'Lead Generation'],
+  'Bath Reno': ['React', 'Service Design', 'Responsive UI'],
 }
 
 const FloatingProjectCard = memo(function FloatingProjectCard({ project, position, active, onActivate, onPointerMove, onPointerLeave }) {

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Prospector application preview">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08120f"/><stop offset="1" stop-color="#172d22"/></linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9ff6b"/><stop offset="1" stop-color="#6adf91"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <circle cx="1040" cy="112" r="280" fill="#8edc78" opacity=".1"/><circle cx="156" cy="720" r="290" fill="#69e1bd" opacity=".08"/>
+  <rect x="84" y="76" width="1032" height="648" rx="24" fill="#0d1b15" stroke="#5b806b" stroke-opacity=".55"/>
+  <rect x="84" y="76" width="1032" height="70" rx="24" fill="#13261c"/><circle cx="123" cy="111" r="8" fill="#d9ff6b"/><circle cx="148" cy="111" r="8" fill="#71917d"/><circle cx="173" cy="111" r="8" fill="#71917d"/>
+  <text x="218" y="118" fill="#f3f8f3" font-family="Arial, sans-serif" font-size="23" font-weight="700">prospector</text>
+  <rect x="84" y="146" width="210" height="578" fill="#102018"/><text x="119" y="205" fill="#d9ff6b" font-family="Arial, sans-serif" font-size="16" font-weight="700">WORKSPACE</text>
+  <g fill="#bdd0c2" font-family="Arial, sans-serif" font-size="19"><text x="119" y="266">Overview</text><text x="119" y="316">Prospects</text><text x="119" y="366">Lists</text><text x="119" y="416">Campaigns</text></g>
+  <rect x="317" y="183" width="756" height="82" rx="14" fill="#142b20"/><text x="350" y="230" fill="#eef6ef" font-family="Arial, sans-serif" font-size="27" font-weight="700">Find your next best lead</text>
+  <rect x="317" y="291" width="478" height="52" rx="12" fill="#1b3528"/><text x="343" y="324" fill="#8da595" font-family="Arial, sans-serif" font-size="17">Search companies, roles or industries</text><rect x="818" y="291" width="255" height="52" rx="12" fill="url(#accent)"/><text x="864" y="324" fill="#112316" font-family="Arial, sans-serif" font-size="17" font-weight="700">New search</text>
+  <g><rect x="317" y="372" width="756" height="74" rx="12" fill="#142b20"/><text x="347" y="416" fill="#f3f8f3" font-family="Arial, sans-serif" font-size="20" font-weight="700">Growth teams in Ireland</text><text x="882" y="416" fill="#d9ff6b" font-family="Arial, sans-serif" font-size="17">124 matches</text></g>
+  <g fill="#172f23"><rect x="317" y="465" width="756" height="65" rx="10"/><rect x="317" y="545" width="756" height="65" rx="10"/><rect x="317" y="625" width="756" height="65" rx="10"/></g>
+  <g fill="#dceae0" font-family="Arial, sans-serif" font-size="18"><text x="348" y="505">Northstar Digital</text><text x="348" y="585">Signal Studio</text><text x="348" y="665">Evergreen Commerce</text></g><g fill="#86a691" font-family="Arial, sans-serif" font-size="15"><text x="625" y="505">Marketing technology</text><text x="625" y="585">Creative services</text><text x="625" y="665">E-commerce</text></g><g fill="#d9ff6b" font-family="Arial, sans-serif" font-size="15"><text x="970" y="505">View →</text><text x="970" y="585">View →</text><text x="970" y="665">View →</text></g>
+</svg>
