@@ -25,6 +25,10 @@ const projects = [
   { tag: 'Creative Agency · Brand Experience', title: 'Maison of Visuals', summary: 'A cinematic agency website presenting content strategy, production and social storytelling for global personal brands.', image: '/project-maison-of-visuals.png', link: 'https://client-0-2-678j.vercel.app/', number: '15' },
   { tag: 'SaaS · Lead Generation', title: 'Prospector', summary: 'A focused prospecting product designed to help teams discover, organize and act on their next sales opportunities.', image: '/project-prospector.svg', link: 'https://getprospector.vercel.app/', number: '16' },
   { tag: 'Home Services · Renovation', title: 'Bath Reno', summary: 'An AI-powered bathroom renovation platform for visualising designs, comparing transformations and getting real-time pricing.', image: '/project-bath-reno.png', link: 'https://www.bathreno.ie/', number: '17' },
+  { tag: 'SaaS · AI Commerce', title: 'Funnelstudio', summary: 'An AI-powered commerce platform for creating, testing and launching high-converting pages in a brand’s own voice.', image: '/project-funnelstudio.png', link: 'https://funnelstudio.ai/', number: '18' },
+  { tag: 'E-commerce · Analytics', title: 'ClearProfit', summary: 'A focused Shopify analytics dashboard that calculates true profit automatically by bringing revenue, costs and performance into one clear view.', image: '/project-clearprofit.png', link: 'https://clearprofit.app/', number: '19' },
+  { tag: 'EdTech · AI Tutoring', title: 'StudyStudio', summary: 'A 24/7 AI-powered study companion offering guided coursework, customizable tutoring and flexible learning support for students.', image: '/project-studystudio.png', link: 'https://studystudio.jerrizz.com/', number: '20' },
+  { tag: 'Interior Design · AI Platform', title: 'Veyah Studio', summary: 'A guided interior design platform combining AI visualization with designer-backed direction to turn inspiration into a practical room plan.', image: '/project-veyah-studio.png', link: 'https://veyah.studio/', number: '21' },
 ]
 
 const heroShowcaseProjects = projects
@@ -82,6 +86,10 @@ const projectStacks = {
   'Luxe Realty': ['React', 'Property Search', 'Responsive UI'],
   'Food Allergy Certified': ['React', 'Certification', 'Accessibility'],
   'Dr. Izza Khan': ['React', 'Healthcare', 'Booking'],
+  Funnelstudio: ['React', 'AI Commerce', 'A/B Testing'],
+  ClearProfit: ['Shopify', 'Analytics', 'SaaS'],
+  StudyStudio: ['AI Tutoring', 'EdTech', 'SaaS'],
+  'Veyah Studio': ['AI Design', 'Interior Design', 'Product Platform'],
   'Maison of Visuals': ['React', 'Creative Direction', 'Motion'],
   'Spartan MMA Academy': ['Next.js', 'Fitness', 'Responsive UI'],
   Prospector: ['React', 'SaaS', 'Lead Generation'],
