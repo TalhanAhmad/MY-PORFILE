@@ -34,10 +34,10 @@ const projects = [
 const heroShowcaseProjects = projects
 
 const capabilities = [
-  { icon: Code, title: 'Product engineering', text: 'Responsive interfaces, robust APIs and thoughtful architecture—shipped as one coherent product.', list: ['React & Next.js', 'Node, Django & NestJS', 'TypeScript & REST APIs'] },
-  { icon: Sparkle, title: 'AI-native systems', text: 'Practical AI agents and automations that fit real business workflows instead of living in a demo.', list: ['LLM integration', 'AI agents & chatbots', 'Workflow automation'] },
-  { icon: RocketLaunch, title: 'MVP to scale', text: 'Fast, focused product delivery with the foundations needed to evolve after launch.', list: ['Product strategy', 'Cloud & CI/CD', 'Performance & security'] },
-  { icon: Database, title: 'Data foundations', text: 'Clean data models and dependable infrastructure for products people can trust.', list: ['PostgreSQL & MongoDB', 'Prisma & Redis', 'AWS & Docker'] },
+  { icon: Code, title: 'Product engineering', text: 'Responsive interfaces, robust APIs and thoughtful architecture—shipped as one coherent product.', list: ['React & Next.js', 'Node, Django & NestJS', 'TypeScript & REST APIs'], visual: '/capability-engineering.png' },
+  { icon: Sparkle, title: 'AI-native systems', text: 'Practical AI agents and automations that fit real business workflows instead of living in a demo.', list: ['LLM integration', 'AI agents & chatbots', 'Workflow automation'], visual: '/capability-ai.png' },
+  { icon: RocketLaunch, title: 'MVP to scale', text: 'Fast, focused product delivery with the foundations needed to evolve after launch.', list: ['Product strategy', 'Cloud & CI/CD', 'Performance & security'], visual: '/capability-scale.png' },
+  { icon: Database, title: 'Data foundations', text: 'Clean data models and dependable infrastructure for products people can trust.', list: ['PostgreSQL & MongoDB', 'Prisma & Redis', 'AWS & Docker'], visual: '/capability-data.png' },
 ]
 
 const experience = [
@@ -444,7 +444,7 @@ function App() {
             <div className="capability-track" aria-hidden="true">
               <span style={{ transform: `scaleY(${(activeCapability + 1) / capabilities.length})` }} />
             </div>
-            {capabilities.map(({ icon: Icon, title, text, list }, index) => (
+            {capabilities.map(({ icon: Icon, title, text, list, visual }, index) => (
               <article
                 className={`capability-step ${index % 2 ? 'is-offset' : ''} ${activeCapability === index ? 'is-active' : ''}`}
                 key={title}
@@ -453,6 +453,7 @@ function App() {
               >
                 <div className="capability-node" aria-hidden="true"><span>{index + 1}</span></div>
                 <div className="capability-card">
+                  <img className="capability-visual" src={visual} alt="" loading="lazy" aria-hidden="true" />
                   <div className="capability-top"><Icon weight="duotone" /><span>0{index + 1}</span></div>
                   <h3>{title}</h3><p>{text}</p>
                   <ul>{list.map((item) => <li key={item}><Check weight="bold" />{item}</li>)}</ul>
