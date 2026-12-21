@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Code,
   ChatCircleText, Database, EnvelopeSimple, GithubLogo, List, MapPin,
-  RocketLaunch, Sparkle, Star, X,
+  RocketLaunch, Sparkle, Star, ThumbsUp, X,
 } from '@phosphor-icons/react'
 
 const projects = [
@@ -328,6 +328,7 @@ function App() {
   const [projectIndex, setProjectIndex] = useState(0)
   const [activeCapability, setActiveCapability] = useState(0)
   const [activeExperience, setActiveExperience] = useState(0)
+  const [liked, setLiked] = useState(false)
   const featuredProjects = useMemo(() => projects.map((_, index) => projects[(projectIndex + index) % projects.length]).slice(0, 2), [projectIndex])
 
   useEffect(() => {
@@ -655,7 +656,7 @@ function App() {
             <span><ChatCircleText />Message me on Upwork to start your project</span><span><MapPin />Peshawar, Pakistan · Working worldwide</span>
           </div>
         </div>
-        <footer className="content-wrap"><div><span>© {new Date().getFullYear()} Talha Ahmad Awan</span><a href="#top">Back to top <ArrowUpRight /></a></div><strong aria-hidden="true">TALHA.</strong></footer>
+        <footer className="content-wrap"><div><span>© {new Date().getFullYear()} Talha Ahmad Awan</span><button className="footer-like" type="button" aria-pressed={liked} onClick={() => setLiked((value) => !value)}><ThumbsUp weight={liked ? 'fill' : 'regular'} />{liked ? 'Liked' : 'Like'}</button><a href="#top">Back to top <ArrowUpRight /></a></div><strong aria-hidden="true">TALHA.</strong></footer>
       </section>
     </main>
   )
