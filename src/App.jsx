@@ -328,7 +328,7 @@ function App() {
   const [projectIndex, setProjectIndex] = useState(0)
   const [activeCapability, setActiveCapability] = useState(0)
   const [activeExperience, setActiveExperience] = useState(0)
-  const [liked, setLiked] = useState(false)
+  const [liked, setLiked] = useState(() => window.localStorage.getItem('portfolio-liked') === 'true')
   const featuredProjects = useMemo(() => projects.map((_, index) => projects[(projectIndex + index) % projects.length]).slice(0, 2), [projectIndex])
 
   useEffect(() => {
@@ -340,6 +340,10 @@ function App() {
     elements.forEach((element) => observer.observe(element))
     return () => observer.disconnect()
   }, [])
+
+  useEffect(() => {
+    window.localStorage.setItem('portfolio-liked', String(liked))
+  }, [liked])
 
 
 
