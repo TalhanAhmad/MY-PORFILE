@@ -65,23 +65,13 @@ const capabilities = [
   { icon: Database, title: 'Data foundations', text: 'Clean data models and dependable infrastructure for products people can trust.', list: ['PostgreSQL & MongoDB', 'Prisma & Redis', 'AWS & Docker'], visual: '/capability-data.png' },
 ]
 
-const experience = [
-  {
-    period: '2022 — Present',
-    role: 'Full Stack Developer',
-    company: 'Freelance · Global clients',
-    summary: 'Building web apps, SaaS platforms and dashboards for clients worldwide—from the first screen to a deployed, production-ready product.',
-    focus: ['Next.js & TypeScript', 'React & Node.js', 'APIs & databases'],
-    signal: 'Full-stack development',
-  },
-  {
-    period: '2022 — Present',
-    role: 'Self-taught Developer',
-    company: 'Continuous learning',
-    summary: 'Learning by building—turning practice projects into real products and keeping up with modern tools like Next.js, TypeScript and AI integrations.',
-    focus: ['Modern frameworks', 'AI integrations', 'Clean, maintainable code'],
-    signal: 'Always improving',
-  },
+const aiServices = [
+  { title: 'AI & LLM integrations', text: 'Bring useful intelligence into products with assistants, agents, retrieval, and workflow automation.', tags: ['LLMs', 'RAG', 'AI agents'] },
+  { title: 'Web & mobile applications', text: 'Build polished customer experiences and internal tools that work naturally across phones and desktop screens.', tags: ['Web apps', 'Mobile', 'Dashboards'] },
+  { title: 'Desktop applications', text: 'Create focused desktop software that connects teams to their tools, data, and cloud services.', tags: ['Cross-platform', 'Workflows', 'Cloud-connected'] },
+  { title: 'Payments & commerce', text: 'Ship reliable checkout and billing flows with clear subscription, payment, and webhook handling.', tags: ['Stripe', 'SumUp', 'Subscriptions'] },
+  { title: 'Data, ML & analytics', text: 'Use Python, statistics, and practical machine learning to turn product data into useful decisions.', tags: ['Python', 'Model evaluation', 'Analytics'] },
+  { title: 'Cloud & MLOps', text: 'Take products from a working build to dependable production with deployment and operations foundations.', tags: ['AWS', 'Docker', 'CI/CD'] },
 ]
 
 const navItems = ['About', 'Work', 'Services', 'Contact']
@@ -226,11 +216,44 @@ function HeroPhoneShowcase() {
   )
 }
 
+function AiEngineeringMap() {
+  return (
+    <div className="content-wrap experience-showcase ai-map-showcase" data-reveal>
+      <div className="experience-heading ai-map-heading">
+        <div><span className="section-kicker">AI engineering / what I build</span><h3>One engineer. An entire product <em>ecosystem.</em></h3></div>
+        <p>From intelligent features to the apps and cloud systems that bring them to life.</p>
+      </div>
+      <div className="ai-map-shell">
+        <article className="ai-map-origin">
+          <span className="ai-origin-orbit" aria-hidden="true"><Sparkle weight="fill" /></span>
+          <span className="ai-origin-label">Your product partner</span>
+          <h4>AI Software<br /><em>Engineer</em></h4>
+          <p>Strategy, software, and AI brought together from first idea to production.</p>
+          <div className="ai-origin-flow"><span>IDEA</span><i /><span>PRODUCT</span><i /><span>LAUNCH</span></div>
+          <span className="ai-map-outbound" aria-hidden="true"><i /></span>
+        </article>
+        <div className="ai-map-branches" aria-label="AI engineering services">
+          <span className="ai-map-rail" aria-hidden="true"><i /></span>
+          {aiServices.map((service, index) => (
+            <article className="ai-service-branch" style={{ '--branch-delay': `${index * .22}s` }} key={service.title}>
+              <span className="ai-branch-node" aria-hidden="true"><i /></span>
+              <span className="ai-branch-index">0{index + 1}</span>
+              <div className="ai-branch-copy"><h4>{service.title}</h4><p>{service.text}</p></div>
+              <ul aria-label={`${service.title} tools and outcomes`}>
+                {service.tags.map((tag) => <li key={tag}>{tag}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [projectIndex, setProjectIndex] = useState(0)
   const [activeCapability, setActiveCapability] = useState(0)
-  const [activeExperience, setActiveExperience] = useState(0)
   const [liked, setLiked] = useState(() => window.localStorage.getItem('portfolio-liked') === 'true')
   const featuredProjects = useMemo(() => projects.map((_, index) => projects[(projectIndex + index) % projects.length]).slice(0, 2), [projectIndex])
 
@@ -321,48 +344,7 @@ function App() {
             </div>
           </div>
         </div>
-        <div className="content-wrap experience-showcase" data-reveal>
-          <div className="experience-heading">
-            <div><span className="section-kicker">Selected experience</span><h3>My journey as a developer.</h3></div>
-            <p>Choose a chapter to see the work behind the title.</p>
-          </div>
-          <div className="experience-shell">
-            <div className="experience-tabs" role="tablist" aria-label="Professional experience">
-              {experience.map((item, index) => (
-                <button
-                  className={activeExperience === index ? 'is-active' : ''}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeExperience === index}
-                  aria-controls="experience-panel"
-                  key={item.role}
-                  onClick={() => setActiveExperience(index)}
-                  onFocus={() => setActiveExperience(index)}
-                >
-                  <span>0{index + 1}</span>
-                  <div><strong>{item.company}</strong><small>{item.period}</small></div>
-                  <ArrowUpRight weight="bold" />
-                </button>
-              ))}
-            </div>
-            <article className="experience-panel" id="experience-panel" role="tabpanel" key={experience[activeExperience].role}>
-              <div className="experience-panel-top">
-                <span>{experience[activeExperience].signal}</span>
-                <small>{experience[activeExperience].period}</small>
-              </div>
-              <div className="experience-panel-copy">
-                <p>{experience[activeExperience].company}</p>
-                <h3>{experience[activeExperience].role}</h3>
-                <div className="experience-rule" aria-hidden="true" />
-                <p className="experience-summary">{experience[activeExperience].summary}</p>
-                <ul>
-                  {experience[activeExperience].focus.map((item) => <li key={item}><Check weight="bold" />{item}</li>)}
-                </ul>
-              </div>
-              <strong className="experience-number" aria-hidden="true">0{activeExperience + 1}</strong>
-            </article>
-          </div>
-        </div>
+        <AiEngineeringMap />
       </section>
 
       <section className="work section-light" id="work">
