@@ -68,21 +68,31 @@ em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
 .hero-title-line { display: block; overflow: hidden; padding-bottom: .06em; }
 .hero-title-line > span { display: block; transform: translateY(110%); animation: heroLineReveal 1s cubic-bezier(.16,1,.3,1) .1s forwards; }
 .hero-title-line:nth-child(2) > span { animation-delay: .24s; }
-.hero-panorama-wrap { position: relative; z-index: 3; }
-.hero-panorama { position: relative; z-index: 1; height: clamp(17rem, 31vw, 28rem); margin-top: clamp(-4rem, -3vw, -1rem); overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent); }
-.hero-panorama.is-dragging { cursor: grabbing; }
-.panorama-card { position: absolute; top: 50%; left: 50%; display: block; overflow: hidden; border-radius: .55rem; background: var(--panel); box-shadow: 0 0 0 1px rgba(255,255,255,.08); backface-visibility: hidden; cursor: pointer; will-change: transform; transition: filter .35s ease, box-shadow .35s ease; }
-.panorama-card img { width: 100%; height: 100%; object-fit: cover; object-position: center; pointer-events: none; }
-.hero-panorama.has-hover .panorama-card { filter: brightness(.45) saturate(.7); }
-.hero-panorama.has-hover .panorama-card.is-hovered { filter: none; box-shadow: 0 0 0 2px var(--accent), 0 0 3rem rgba(199,255,74,.35); }
-.panorama-pop { position: absolute; z-index: 10; top: 0; left: 0; display: flex; align-items: center; gap: 1rem; padding: .55rem .55rem .55rem 1rem; border: 1px solid rgba(199,255,74,.35); border-radius: .9rem; color: var(--white); background: rgba(14,16,20,.9); box-shadow: 0 1.4rem 3.4rem rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.04) inset; backdrop-filter: blur(16px); opacity: 0; pointer-events: none; white-space: nowrap; transition: opacity .25s ease, visibility .25s; visibility: hidden; }
-.panorama-pop.is-open { opacity: 1; pointer-events: auto; visibility: visible; }
-.panorama-pop-copy { display: grid; gap: .15rem; }
-.panorama-pop-copy small { color: var(--accent); font-size: .56rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
-.panorama-pop-copy strong { font-size: .92rem; font-weight: 700; letter-spacing: -.02em; }
-.panorama-pop-cta { display: inline-flex; align-items: center; gap: .4rem; padding: .62rem .85rem; border-radius: .6rem; color: var(--ink); background: var(--accent); font-size: .74rem; font-weight: 800; transition: transform .25s; }
-.panorama-pop:hover .panorama-pop-cta { transform: translateX(2px); }
-.panorama-pop-cta svg { width: .85rem; height: .85rem; }
+.hero-phone-showcase { position: relative; z-index: 3; display: grid; justify-items: center; margin-top: clamp(.5rem, 1vw, 1rem); }
+.hero-phone-stage { position: relative; width: min(100%, 78rem); height: clamp(28rem, 40vw, 34rem); overflow: hidden; perspective: 90rem; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.hero-phone-card { position: absolute; top: 0; left: 50%; width: clamp(13rem, 18vw, 16.25rem); height: 100%; transform-origin: center center; transition: transform .55s cubic-bezier(.2,.75,.2,1), opacity .4s, filter .4s; }
+.hero-phone-card.is-active { z-index: 2; transform: translateX(-50%) scale(1); }
+.hero-phone-card.is-previous { z-index: 1; transform: translateX(-165%) scale(.82); opacity: .72; filter: saturate(.72); }
+.hero-phone-card.is-next { z-index: 1; transform: translateX(65%) scale(.82); opacity: .72; filter: saturate(.72); }
+.hero-phone-frame { position: relative; width: 100%; height: 100%; overflow: hidden; border: 1px solid rgba(255,255,255,.2); border-radius: 2.5rem; padding: .48rem; background: linear-gradient(145deg, #30343a, #090a0c 50%, #202329); box-shadow: 0 2rem 5rem rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.05) inset; }
+.hero-phone-screen { --phone-preview-scale: clamp(.49, .044vw, .63); position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 2.06rem; background: #fff; }
+.hero-phone-poster { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: top center; }
+.hero-phone-screen iframe { position: absolute; z-index: 1; top: 0; left: 0; display: block; width: 390px; height: 844px; border: 0; border-radius: 2.06rem; background: transparent; transform: scale(var(--phone-preview-scale)); transform-origin: top left; overscroll-behavior: contain; }
+.hero-phone-screen .hero-phone-fallback { position: relative; z-index: 1; display: block; width: 100%; height: 100%; border-radius: inherit; object-fit: cover; object-position: top center; }
+.hero-phone-island { position: absolute; z-index: 2; top: .82rem; left: 50%; width: 4.1rem; height: .82rem; border-radius: 999px; background: #08090b; transform: translateX(-50%); pointer-events: none; }
+.hero-phone-controls { display: grid; grid-template-columns: auto minmax(10rem, 18rem) auto; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); margin-top: .25rem; }
+.hero-phone-arrow { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid var(--line-dark); border-radius: 50%; color: var(--white); background: #171a1f; cursor: pointer; transition: color .2s, border-color .2s, background .2s, transform .2s; }
+.hero-phone-arrow:hover { border-color: var(--accent); color: var(--ink); background: var(--accent); transform: scale(1.06); }
+.hero-phone-arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hero-phone-arrow svg { width: 1.1rem; height: 1.1rem; }
+.hero-phone-caption { display: grid; justify-items: center; gap: .2rem; text-align: center; }
+.hero-phone-caption > span { display: flex; align-items: center; gap: .55rem; color: #858a93; font-size: .65rem; font-weight: 700; letter-spacing: .14em; }
+.hero-phone-caption > span i { width: 1.5rem; height: 1px; background: var(--accent); }
+.hero-phone-caption a { display: inline-flex; align-items: center; gap: .35rem; color: var(--white); font-size: 1rem; font-weight: 700; }
+.hero-phone-caption a:hover { color: var(--accent); }
+.hero-phone-caption a svg { width: .9rem; height: .9rem; }
+.hero-phone-caption small { color: #8b9099; font-size: .68rem; }
+.hero-phone-hint { margin: 1.1rem 0 0; color: #777c85; font-size: .68rem; text-align: center; }
 .hero-bottom { position: relative; z-index: 2; display: grid; justify-items: center; margin-top: clamp(.75rem, 1.5vw, 1.25rem); padding-inline: 1.5rem; text-align: center; }
 .hero-summary { max-width: 34rem; margin: 0; color: #aeb1b8; font-size: .95rem; line-height: 1.7; }
 .hero-prompt { display: flex; align-items: center; gap: .75rem; width: min(100%, 27rem); margin-top: 1.8rem; padding: .5rem .5rem .5rem .75rem; border: 1px solid rgba(255,255,255,.14); border-radius: 1rem; background: linear-gradient(180deg, #1a1d23, #121418); box-shadow: 0 1.4rem 3.5rem rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06); text-align: left; transition: border-color .3s, box-shadow .3s, transform .3s; }
@@ -105,11 +115,24 @@ em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
   .hero { padding: 7rem 0 3.5rem; }
   .hero-status > span { display: none; }
   .hero-overline { font-size: .58rem; letter-spacing: .12em; }
-  .hero h1 { font-size: clamp(2.6rem, 11.5vw, 3.6rem); }
-  .hero-panorama { height: 15rem; }
+  .hero h1 { max-width: 100%; font-size: clamp(2.2rem, 10.2vw, 3.1rem); }
+  .hero-overline { max-width: 22rem; line-height: 1.5; }
+  .hero-phone-stage { height: 31rem; }
+  .hero-phone-card { width: min(63vw, 14.5rem); }
+  .hero-phone-card.is-previous { transform: translateX(-150%) scale(.78); }
+  .hero-phone-card.is-next { transform: translateX(50%) scale(.78); }
+  .hero-phone-frame { border-radius: 2rem; padding: .36rem; }
+  .hero-phone-screen { --phone-preview-scale: clamp(.45, .15vw, .63); border-radius: 1.65rem; }
+  .hero-phone-screen iframe { border-radius: 1.65rem; }
+  .hero-phone-island { top: .68rem; width: 3.4rem; height: .68rem; }
+  .hero-phone-controls { gap: 1rem; }
+  .hero-phone-arrow { width: 2.7rem; height: 2.7rem; }
+  .hero-phone-caption a { font-size: .9rem; }
+  .hero-phone-hint { max-width: 18rem; line-height: 1.5; }
   .hero-summary { font-size: .84rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .hero-phone-card, .hero-phone-arrow { transition: none; }
   .hero-title-line > span { transform: none; animation: none; }
   .hero-prompt-text i { animation: none; }
 }

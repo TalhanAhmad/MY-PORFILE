@@ -9,8 +9,8 @@ const projects = [
   { tag: 'SaaS · Restaurant Operations', title: 'OrderFront', summary: 'A restaurant ordering and operations platform with direct online ordering, QR table service, self-order kiosks, and business analytics.', image: '/project-orderfront.png', link: 'https://www.orderfront.de/', number: '01' },
   { tag: 'SaaS · AI Commerce', title: 'Funnelstudio', summary: 'An AI-powered commerce platform for creating, testing and launching high-converting pages in a brand’s own voice.', image: '/project-funnelstudio.png', link: 'https://funnelstudio.ai/', number: '02' },
   { tag: 'E-commerce · Analytics', title: 'ClearProfit', summary: 'A focused Shopify analytics dashboard that calculates true profit automatically by bringing revenue, costs and performance into one clear view.', image: '/project-clearprofit.png', link: 'https://clearprofit.app/', number: '03' },
-  { tag: 'EdTech · AI Tutoring', title: 'StudyStudio', summary: 'A 24/7 AI-powered study companion offering guided coursework, customizable tutoring and flexible learning support for students.', image: '/project-studystudio.png', link: 'https://studystudio.jerrizz.com/', number: '04' },
-  { tag: 'Interior Design · AI Platform', title: 'Veyah Studio', summary: 'A guided interior design platform combining AI visualization with designer-backed direction to turn inspiration into a practical room plan.', image: '/project-veyah-studio.png', link: 'https://veyah.studio/', number: '05' },
+  { tag: 'EdTech · AI Tutoring', title: 'StudyStudio', summary: 'A 24/7 AI-powered study companion offering guided coursework, customizable tutoring and flexible learning support for students.', image: '/project-studystudio.png', link: 'https://studystudio.jerrizz.com/', number: '04', embed: false },
+  { tag: 'Interior Design · AI Platform', title: 'Veyah Studio', summary: 'A guided interior design platform combining AI visualization with designer-backed direction to turn inspiration into a practical room plan.', image: '/project-veyah-studio.png', link: 'https://veyah.studio/', number: '05', embed: false },
   { tag: 'Fitness · Immersive Web', title: 'Spartan MMA Academy', summary: 'A high-impact training website for discovering combat programs, schedules and memberships, with a focused free-trial journey.', image: '/project-spartan-mma.png', link: 'https://spartans-omega.vercel.app/', repo: 'https://github.com/TalhanAhmad/Spartans', number: '06' },
   { tag: 'Platform · Full-stack', title: 'JKD Pakistan', summary: 'A complete digital platform with student and admin experiences built to scale an international sports organization.', image: '/project-jkd.png', link: 'https://www.jkdpakistan.org/', number: '07' },
   { tag: 'SaaS · Operations', title: 'Gym Management', summary: 'Membership, attendance and daily operations brought into one clear, reliable workspace.', image: '/project-gym.png', link: 'https://gym-management-system-qog2.vercel.app/login', number: '08' },
@@ -143,183 +143,55 @@ function HeroPrompt() {
   )
 }
 
-function HeroPanorama() {
-  const stageRef = useRef(null)
-  const popRef = useRef(null)
-  const cardRefs = useRef([])
-  const [active, setActive] = useState(null)
-  useEffect(() => {
-    const stage = stageRef.current
-    const pop = popRef.current
-    if (!stage || !pop) return undefined
-    const wrap = stage.parentElement
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const count = projects.length
-    const lift = new Array(count).fill(0)
-    let geometry = {}
-    const measure = () => {
-      const width = stage.clientWidth
-      const compact = width < 700
-      const step = compact ? 19 : 13
-      const ratio = compact ? .6 : .45
-      const reach = .985 * ratio / (ratio + .174)
-      const radius = (width / 2) * .96 / reach
-      const cardWidth = 2 * radius * Math.tan((step * Math.PI) / 360) * .92
-      geometry = { step, radius, span: step * count, cardWidth, cardHeight: cardWidth * .78, growth: compact ? 1.6 : 2.6 }
-      stage.style.perspective = `${radius * ratio}px`
-      cardRefs.current.forEach((card) => { if (card) card.style.width = `${cardWidth}px` })
-    }
-    const cruise = reduced ? 0 : 2.4
-    let offset = 0
-    let speed = cruise
-    let targetSpeed = cruise
-    let hovered = -1
-    let overPop = false
-    let leaveTimer
-    let pressed = false
-    let dragging = false
-    let suppressClick = false
-    let startX = 0
-    let lastX = 0
-    let visible = true
-    let frame
-    let last = performance.now()
+function HeroPhoneShowcase() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const activeProject = projects[activeIndex]
+  const shiftProject = (direction) => {
+    setActiveIndex((index) => (index + direction + projects.length) % projects.length)
+  }
+  const previewItems = [-1, 0, 1].map((offset) => {
+    const index = (activeIndex + offset + projects.length) % projects.length
+    return { project: projects[index], offset }
+  })
 
-    const setHovered = (index) => {
-      window.clearTimeout(leaveTimer)
-      hovered = index
-      stage.classList.toggle('has-hover', index >= 0)
-      cardRefs.current.forEach((card, i) => card?.classList.toggle('is-hovered', i === index))
-      pop.classList.toggle('is-open', index >= 0)
-      setActive(index >= 0 ? index : null)
-      targetSpeed = index >= 0 ? 0 : (stage.matches(':hover') && !reduced ? .6 : cruise)
-    }
-    const scheduleLeave = () => {
-      window.clearTimeout(leaveTimer)
-      leaveTimer = window.setTimeout(() => { if (!overPop) setHovered(-1) }, 140)
-    }
-    const render = () => {
-      const { step, radius, span, growth, cardHeight } = geometry
-      cardRefs.current.forEach((card, index) => {
-        if (!card) return
-        const angle = (((index * step + offset) % span) + span) % span - span / 2
-        const hidden = Math.abs(angle) > 92
-        card.style.visibility = hidden ? 'hidden' : 'visible'
-        if (hidden) return
-        lift[index] += ((index === hovered ? 1 : 0) - lift[index]) * .16
-        const up = lift[index]
-        card.style.height = `${cardHeight * (1 + growth * Math.pow(Math.abs(angle) / 90, 2.5))}px`
-        card.style.zIndex = up > .02 ? 50 : ''
-        card.style.transform = `translate(-50%, -50%) rotateY(${angle}deg) translateZ(${-radius + up * radius * .22}px) scale(${1 + up * .12})`
-      })
-      if (hovered >= 0 && cardRefs.current[hovered]) {
-        const card = cardRefs.current[hovered].getBoundingClientRect()
-        const box = wrap.getBoundingClientRect()
-        const half = pop.offsetWidth / 2
-        const x = Math.min(Math.max(card.left + card.width / 2 - box.left, half + 12), box.width - half - 12)
-        const y = Math.min(card.bottom - box.top + 12, box.height - pop.offsetHeight + 40)
-        pop.style.transform = `translate(${x - half}px, ${y}px)`
-      }
-    }
-    const loop = (now) => {
-      const delta = Math.min(.05, (now - last) / 1000)
-      last = now
-      speed += (targetSpeed - speed) * .08
-      if (!dragging) offset += speed * delta
-      render()
-      frame = visible ? requestAnimationFrame(loop) : undefined
-    }
-
-    const cardEnter = (event) => { if (!dragging && event.pointerType !== 'touch') setHovered(Number(event.currentTarget.dataset.index)) }
-    const cardLeave = (event) => { if (event.pointerType !== 'touch') scheduleLeave() }
-    const popEnter = () => { overPop = true; window.clearTimeout(leaveTimer) }
-    const popLeave = () => { overPop = false; scheduleLeave() }
-    const stageEnter = () => { if (hovered < 0 && !reduced) targetSpeed = .6 }
-    const stageLeave = () => { if (hovered < 0) targetSpeed = cruise }
-    const onDown = (event) => { pressed = true; dragging = false; startX = event.clientX; lastX = event.clientX }
-    const onMove = (event) => {
-      if (!pressed) return
-      if (!dragging && Math.abs(event.clientX - startX) > 6) {
-        dragging = true
-        suppressClick = true
-        setHovered(-1)
-        stage.classList.add('is-dragging')
-        stage.setPointerCapture?.(event.pointerId)
-      }
-      if (dragging) { offset += (event.clientX - lastX) * .09; lastX = event.clientX }
-    }
-    const onUp = () => {
-      pressed = false
-      dragging = false
-      stage.classList.remove('is-dragging')
-      window.setTimeout(() => { suppressClick = false }, 0)
-    }
-    const onClick = (event) => { if (suppressClick) { event.preventDefault(); event.stopPropagation() } }
-
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      if (visible && !frame) { last = performance.now(); frame = requestAnimationFrame(loop) }
-      if (!visible) frame = undefined
-    })
-    measure()
-    render()
-    observer.observe(stage)
-    const cards = cardRefs.current.filter(Boolean)
-    cards.forEach((card) => { card.addEventListener('pointerenter', cardEnter); card.addEventListener('pointerleave', cardLeave) })
-    pop.addEventListener('pointerenter', popEnter)
-    pop.addEventListener('pointerleave', popLeave)
-    window.addEventListener('resize', measure)
-    stage.addEventListener('pointerenter', stageEnter)
-    stage.addEventListener('pointerleave', stageLeave)
-    stage.addEventListener('pointerdown', onDown)
-    stage.addEventListener('pointermove', onMove)
-    stage.addEventListener('pointerup', onUp)
-    stage.addEventListener('pointercancel', onUp)
-    stage.addEventListener('click', onClick, true)
-    return () => {
-      cancelAnimationFrame(frame)
-      window.clearTimeout(leaveTimer)
-      observer.disconnect()
-      cards.forEach((card) => { card.removeEventListener('pointerenter', cardEnter); card.removeEventListener('pointerleave', cardLeave) })
-      pop.removeEventListener('pointerenter', popEnter)
-      pop.removeEventListener('pointerleave', popLeave)
-      window.removeEventListener('resize', measure)
-      stage.removeEventListener('pointerenter', stageEnter)
-      stage.removeEventListener('pointerleave', stageLeave)
-      stage.removeEventListener('pointerdown', onDown)
-      stage.removeEventListener('pointermove', onMove)
-      stage.removeEventListener('pointerup', onUp)
-      stage.removeEventListener('pointercancel', onUp)
-      stage.removeEventListener('click', onClick, true)
-    }
-  }, [])
-  const current = active === null ? null : projects[active]
   return (
-    <div className="hero-panorama-wrap hero-enter hero-enter-four">
-      <div className="hero-panorama" ref={stageRef} aria-hidden="true">
-        {projects.map((project, index) => (
-          <a
-            className="panorama-card"
-            href={project.link}
-            target="_blank"
-            rel="noreferrer"
-            tabIndex={-1}
-            draggable="false"
-            data-index={index}
-            ref={(node) => { cardRefs.current[index] = node }}
-            key={project.title}
-          >
-            <img src={project.image} alt="" draggable="false" />
-          </a>
+    <div className="hero-phone-showcase hero-enter hero-enter-four" role="region" aria-label="Scrollable mobile previews of selected projects">
+      <div className="hero-phone-stage">
+        {previewItems.map(({ project, offset }) => (
+          <article className={`hero-phone-card ${offset === 0 ? 'is-active' : offset < 0 ? 'is-previous' : 'is-next'}`} key={project.title}>
+            <div className="hero-phone-frame">
+              <span className="hero-phone-island" aria-hidden="true" />
+              <div className="hero-phone-screen">
+                <img className="hero-phone-poster" src={project.image} alt="" />
+                {project.embed === false ? (
+                  <img className="hero-phone-fallback" src={project.image} alt={`${project.title} preview`} />
+                ) : (
+                  <iframe
+                    src={project.link}
+                    title={`${project.title} mobile website preview`}
+                    loading={offset === 0 ? 'eager' : 'lazy'}
+                    referrerPolicy="strict-origin-when-cross-origin"
+                  />
+                )}
+              </div>
+            </div>
+          </article>
         ))}
       </div>
-      <a className="panorama-pop" ref={popRef} href={current?.link} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-        <span className="panorama-pop-copy">
-          <small>{current?.tag}</small>
-          <strong>{current?.title}</strong>
-        </span>
-        <span className="panorama-pop-cta">View live project <ArrowUpRight weight="bold" /></span>
-      </a>
+      <div className="hero-phone-controls">
+        <button type="button" className="hero-phone-arrow" onClick={() => shiftProject(-1)} aria-label="Previous project">
+          <ArrowLeft weight="bold" />
+        </button>
+        <div className="hero-phone-caption" aria-live="polite">
+          <span>{String(activeIndex + 1).padStart(2, '0')} <i /> {String(projects.length).padStart(2, '0')}</span>
+          <a href={activeProject.link} target="_blank" rel="noreferrer">{activeProject.title} <ArrowUpRight weight="bold" /></a>
+          <small>{activeProject.tag}</small>
+        </div>
+        <button type="button" className="hero-phone-arrow" onClick={() => shiftProject(1)} aria-label="Next project">
+          <ArrowRight weight="bold" />
+        </button>
+      </div>
+      <p className="hero-phone-hint">Scroll inside a phone to explore · use arrows to switch projects</p>
     </div>
   )
 }
@@ -396,7 +268,7 @@ function App() {
             <span className="hero-title-line"><span>digital <em>experiences.</em></span></span>
           </h1>
         </div>
-        <HeroPanorama />
+        <HeroPhoneShowcase />
         <div className="hero-bottom hero-enter hero-enter-six">
           <p className="hero-summary">I design and engineer focused digital products for ambitious teams—from early product thinking to polished, production-ready experiences.</p>
           <HeroPrompt />
