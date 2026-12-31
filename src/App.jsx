@@ -143,6 +143,53 @@ function HeroPrompt() {
   )
 }
 
+function PhoneProjectPreview({ project, offset }) {
+  const screenRef = useRef(null)
+  const frameRef = useRef(null)
+
+  useEffect(() => {
+    const screen = screenRef.current
+    const frame = frameRef.current
+    if (!screen || !frame) return undefined
+
+    const fitFrame = () => {
+      const scale = screen.clientWidth / 430
+      if (!scale) return
+      frame.style.transform = `scale(${scale})`
+      frame.style.height = `${screen.clientHeight / scale}px`
+    }
+    const observer = new ResizeObserver(fitFrame)
+    observer.observe(screen)
+    fitFrame()
+    return () => observer.disconnect()
+  }, [project.title])
+
+  return (
+    <article className={`hero-phone-card ${offset === 0 ? 'is-active' : offset < 0 ? 'is-previous' : 'is-next'}`}>
+      <div className="hero-phone-frame">
+        <span className="hero-phone-island" aria-hidden="true" />
+        <a className="hero-phone-open" href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} website in a new tab`} title={`Open ${project.title}`}>
+          <ArrowUpRight weight="bold" />
+        </a>
+        <div className="hero-phone-screen" ref={screenRef}>
+          <img className="hero-phone-poster" src={project.image} alt="" />
+          {project.embed === false ? (
+            <img className="hero-phone-fallback" src={project.image} alt={`${project.title} preview`} />
+          ) : (
+            <iframe
+              ref={frameRef}
+              src={project.link}
+              title={`${project.title} mobile website preview`}
+              loading={offset === 0 ? 'eager' : 'lazy'}
+              referrerPolicy="strict-origin-when-cross-origin"
+            />
+          )}
+        </div>
+      </div>
+    </article>
+  )
+}
+
 function HeroPhoneShowcase() {
   const [activeIndex, setActiveIndex] = useState(0)
   const activeProject = projects[activeIndex]
@@ -158,24 +205,7 @@ function HeroPhoneShowcase() {
     <div className="hero-phone-showcase hero-enter hero-enter-four" role="region" aria-label="Scrollable mobile previews of selected projects">
       <div className="hero-phone-stage">
         {previewItems.map(({ project, offset }) => (
-          <article className={`hero-phone-card ${offset === 0 ? 'is-active' : offset < 0 ? 'is-previous' : 'is-next'}`} key={project.title}>
-            <div className="hero-phone-frame">
-              <span className="hero-phone-island" aria-hidden="true" />
-              <div className="hero-phone-screen">
-                <img className="hero-phone-poster" src={project.image} alt="" />
-                {project.embed === false ? (
-                  <img className="hero-phone-fallback" src={project.image} alt={`${project.title} preview`} />
-                ) : (
-                  <iframe
-                    src={project.link}
-                    title={`${project.title} mobile website preview`}
-                    loading={offset === 0 ? 'eager' : 'lazy'}
-                    referrerPolicy="strict-origin-when-cross-origin"
-                  />
-                )}
-              </div>
-            </div>
-          </article>
+          <PhoneProjectPreview key={project.title} project={project} offset={offset} />
         ))}
       </div>
       <div className="hero-phone-controls">
