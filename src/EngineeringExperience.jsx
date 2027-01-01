@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'framer-motion'
 import {
   ArrowLeft, ArrowRight, ArrowUpRight, Brain, Browsers, CreditCard,
   Devices, FlowArrow, Newspaper, PlugsConnected, Sparkle, Stack, TerminalWindow,
@@ -7,7 +8,7 @@ import {
   LaravelScene, WordPressScene, AutomationScene, AssistantScene,
   PaymentScene, SaaSScene, DocumentScene, DeviceScene,
 } from './ServiceScenes'
-import KineticFold from './KineticFold'
+import ParticleMorph from './ParticleMorph'
 import './engineering.css'
 
 function WebStack() {
@@ -163,8 +164,40 @@ const disciplines = [
   },
 ]
 
+const ease = [.2, .7, .2, 1]
+const spring = { type: 'spring', stiffness: 380, damping: 34, mass: .8 }
+const item = {
+  enter: { opacity: 0, y: 16, filter: 'blur(6px)' },
+  center: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: .5, ease } },
+}
+const chip = {
+  enter: { opacity: 0, scale: .85, y: 6 },
+  center: { opacity: 1, scale: 1, y: 0, transition: { duration: .35, ease } },
+}
+const slide = {
+  enter: direction => ({ opacity: 0, x: direction * 56, filter: 'blur(10px)' }),
+  center: { opacity: 1, x: 0, filter: 'blur(0px)', transition: { duration: .55, ease, staggerChildren: .06, delayChildren: .04 } },
+  exit: direction => ({ opacity: 0, x: direction * -40, filter: 'blur(8px)', transition: { duration: .24, ease: 'easeIn' } }),
+}
+const swap = {
+  initial: { opacity: 0, scale: .97, filter: 'blur(8px)' },
+  animate: { opacity: 1, scale: 1, filter: 'blur(0px)', transition: { duration: .5, ease } },
+  exit: { opacity: 0, scale: .98, filter: 'blur(6px)', transition: { duration: .22 } },
+}
+
 function Keywords({ terms }) {
-  return <ul className="engineering-terms">{terms.map(term => <li key={term}>{term}</li>)}</ul>
+  return (
+    <motion.ul className="engineering-terms" variants={{ center: { transition: { staggerChildren: .035 } } }}>
+      {terms.map(term => <motion.li key={term} variants={chip}>{term}</motion.li>)}
+    </motion.ul>
+  )
+}
+
+// Track the pointer in CSS variables so glows follow it without re-rendering.
+function trackPointer(event, x = '--mx', y = '--my') {
+  const box = event.currentTarget.getBoundingClientRect()
+  event.currentTarget.style.setProperty(x, `${event.clientX - box.left}px`)
+  event.currentTarget.style.setProperty(y, `${event.clientY - box.top}px`)
 }
 
 const mobile = window.matchMedia('(max-width: 760px)')
@@ -180,11 +213,13 @@ const connections = disciplines.map((_, index) => {
   return `M0 ${center} H18 C86 ${center} 34 ${y} 102 ${y} H120`
 })
 const number = value => String(value).padStart(2, '0')
+const toolCount = new Set(disciplines.flatMap(({ groups, keywords }) =>
+  groups ? groups.flatMap(([, ...terms]) => terms) : keywords)).size
 
 function Overview() {
   return (
     <div className="map-overview">
-      <KineticFold />
+      <ParticleMorph />
       <div>
         <h4>AI Software <em>Engineer</em></h4>
         <p>Explore a field to see what I build and the tools I use.</p>
@@ -197,23 +232,25 @@ function ServiceContent({ service }) {
   const { title, text, diagram: Diagram, scene: Scene, groups, keywords } = service
   return (
     <div className="service-content">
-      {Diagram ? <Diagram /> : (
-        <svg className="skill-scene" viewBox="0 0 128 112" aria-hidden="true"><Scene /></svg>
-      )}
-      <div>
+      <motion.div variants={item}>
+        {Diagram ? <Diagram /> : (
+          <svg className="skill-scene" viewBox="0 0 128 112" aria-hidden="true"><Scene /></svg>
+        )}
+      </motion.div>
+      <motion.div variants={item}>
         <h4 id="service-title">{title}</h4>
         <p>{text}</p>
-      </div>
+      </motion.div>
       {groups ? (
-        <dl className="engineering-groups">
+        <motion.dl className="engineering-groups" variants={{ center: { transition: { staggerChildren: .08 } } }}>
           {groups.map(([label, ...terms]) => (
-            <div key={label}>
+            <motion.div key={label} variants={item}>
               <dt>{label}</dt>
               <dd><Keywords terms={terms} /></dd>
-            </div>
+            </motion.div>
           ))}
-        </dl>
-      ) : <Keywords terms={keywords} />}
+        </motion.dl>
+      ) : <motion.div variants={item}><Keywords terms={keywords} /></motion.div>}
     </div>
   )
 }
@@ -281,29 +318,55 @@ export default function EngineeringExperience() {
       onTouchEnd={finishSwipe} onTouchCancel={() => { touch.current = null }}>
       <div className="panel-controls">
         <button type="button" onClick={back}><ArrowLeft /> Back</button>
-        <span>{number(selected + 1)} / {count}</span>
+        <span className="panel-count">
+          {number(selected + 1)} / {count}
+          <span className="panel-progress" aria-hidden="true">
+            <motion.i initial={false} animate={{ scaleX: (selected + 1) / count }} transition={spring} />
+          </span>
+        </span>
         <button type="button" aria-label="Previous service" onClick={() => step(-1)}><ArrowLeft /></button>
         <button type="button" aria-label="Next service" onClick={() => step(1)}><ArrowRight /></button>
       </div>
       <div className="panel-window" aria-live="polite" aria-atomic="true">
-        <div key={selected} className="panel-scroll">
-          <div className="panel-slide" style={{ '--direction': direction }}>
-            <ServiceContent service={disciplines[selected]} />
-          </div>
-        </div>
+        <AnimatePresence mode="wait" custom={direction} initial={false}>
+          <motion.div key={selected} className="panel-scroll" custom={direction} variants={slide} initial="enter" animate="center" exit="exit">
+            <div className="panel-slide">
+              <ServiceContent service={disciplines[selected]} />
+            </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </div>
   )
 
   return (
+    <MotionConfig reducedMotion="user">
     <section className="content-wrap engineering" id="experience" aria-labelledby="experience-title" onKeyDown={handleKey}>
-      <header data-reveal>
-        <span className="section-kicker">Experience</span>
-        <h3 id="experience-title">What I <em>build.</em></h3>
+      <header className="engineering-head" data-reveal>
+        <div>
+          <span className="section-kicker">Experience</span>
+          <h3 id="experience-title">
+            <span className="word-mask"><span className="word" style={{ '--w': 0 }}>What</span></span>{' '}
+            <span className="word-mask"><span className="word" style={{ '--w': 1 }}>I</span></span>{' '}
+            <span className="word-mask"><em className="word" style={{ '--w': 2 }}>build.</em></span>
+          </h3>
+        </div>
+        <div className="engineering-side">
+          <p>Ten fields, one engineer. Choose one to see what I build and the tools behind it.</p>
+          <div className="engineering-stats">
+            <span><b>{number(count)}</b> fields</span>
+            <span><b>{toolCount}</b> tools &amp; methods</span>
+          </div>
+        </div>
       </header>
       <div className="engineering-map" style={{ '--services': count }} data-reveal data-animate>
-        <div className="engineering-feature">
-          {compact || !active ? <Overview /> : details}
+        <div className="engineering-feature" onPointerMove={event => trackPointer(event, '--fx', '--fy')}>
+          <span className="feature-light" aria-hidden="true" />
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={compact || !active ? 'overview' : 'details'} className="feature-swap" variants={swap} initial="initial" animate="animate" exit="exit">
+              {compact || !active ? <Overview /> : details}
+            </motion.div>
+          </AnimatePresence>
         </div>
         <svg className="service-connections" viewBox={`0 0 120 ${count * 60}`} preserveAspectRatio="none" aria-hidden="true">
           {connections.map((path, i) => (
@@ -314,23 +377,28 @@ export default function EngineeringExperience() {
           ))}
           {active && (
             <g key={selected}>
-              <path d={connections[selected]} pathLength="1" className="is-current" />
+              <motion.path d={connections[selected]} className="is-current" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: .6, ease }} />
               <path d={connections[selected]} pathLength="1" className="branch-pulse active-pulse" />
             </g>
           )}
         </svg>
-        {disciplines.map(({ title, icon: Icon }, i) => (
-          <button key={title} type="button" className="service-option" style={{ '--row': i + 1 }}
-            aria-pressed={selected === i} aria-haspopup={compact ? 'dialog' : undefined}
-            onClick={event => open(i, event.currentTarget)}>
-            <span>{number(i + 1)}</span>
-            <Icon weight="duotone" aria-hidden="true" />
-            {title}
-            <ArrowUpRight aria-hidden="true" />
-          </button>
-        ))}
+        <LayoutGroup id="services">
+          {disciplines.map(({ title, icon: Icon }, i) => (
+            <button key={title} type="button" className="service-option" style={{ '--row': i + 1 }}
+              aria-pressed={selected === i} aria-haspopup={compact ? 'dialog' : undefined}
+              onPointerMove={trackPointer} onClick={event => open(i, event.currentTarget)}>
+              {selected === i && <motion.span layoutId="service-active" className="service-active" style={{ borderRadius: 14 }} transition={spring} />}
+              <span className="service-glow" aria-hidden="true" />
+              <span className="service-num">{number(i + 1)}</span>
+              <span className="service-icon"><Icon weight="duotone" aria-hidden="true" /></span>
+              <span className="service-name">{title}</span>
+              <ArrowUpRight className="service-arrow" aria-hidden="true" />
+            </button>
+          ))}
+        </LayoutGroup>
         {compact && active && <ServiceDialog onBack={back}>{details}</ServiceDialog>}
       </div>
     </section>
+    </MotionConfig>
   )
 }
