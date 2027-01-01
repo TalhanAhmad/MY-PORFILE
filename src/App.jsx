@@ -6,6 +6,8 @@ import {
 } from '@phosphor-icons/react'
 import EngineeringExperience from './EngineeringExperience'
 import CaseStudies from './CaseStudies'
+import ProductionSystem from './ProductionSystem'
+import DeliveryPipeline from './DeliveryPipeline'
 
 const projects = [
   { tag: 'SaaS · Restaurant Operations', title: 'OrderFront', summary: 'A restaurant ordering and operations platform with direct online ordering, QR table service, self-order kiosks, and business analytics.', image: '/project-orderfront.png', link: 'https://www.orderfront.de/', number: '01' },
@@ -47,26 +49,6 @@ function DeskItem({ a, r, tilt, i, children }) {
     </span>
   )
 }
-const buildRing = [
-  ['Fitness', 'Spartan MMA Academy'],
-  ['AI Commerce', 'Funnelstudio'],
-  ['SaaS', 'CashFlow Innovator'],
-  ['EdTech', 'StudyStudio'],
-  ['FinTech', 'Apex App'],
-  ['Real Estate', 'Luxe Realty'],
-  ['Healthcare', 'Dr. Izza Khan'],
-  ['Analytics', 'ClearProfit'],
-  ['3D Web', 'Spylt 3D Experience'],
-  ['Brand Sites', 'Maison of Visuals'],
-].map(([label, title]) => ({ label, ...projects.find((project) => project.title === title) }))
-
-const capabilities = [
-  { icon: Code, title: 'Product engineering', text: 'Responsive interfaces, robust APIs and thoughtful architecture—shipped as one coherent product.', list: ['React & Next.js', 'Node, Django & NestJS', 'TypeScript & REST APIs'], visual: '/capability-engineering.png' },
-  { icon: Sparkle, title: 'AI-native systems', text: 'Practical AI agents and automations that fit real business workflows instead of living in a demo.', list: ['LLM integration', 'AI agents & chatbots', 'Workflow automation'], visual: '/capability-ai.png' },
-  { icon: RocketLaunch, title: 'MVP to scale', text: 'Fast, focused product delivery with the foundations needed to evolve after launch.', list: ['Product strategy', 'Cloud & CI/CD', 'Performance & security'], visual: '/capability-scale.png' },
-  { icon: Database, title: 'Data foundations', text: 'Clean data models and dependable infrastructure for products people can trust.', list: ['PostgreSQL & MongoDB', 'Prisma & Redis', 'AWS & Docker'], visual: '/capability-data.png' },
-]
-
 const navItems = ['About', 'Work', 'Services', 'Contact']
 
 const projectStacks = {
@@ -250,7 +232,6 @@ function HeroPhoneShowcase() {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [activeCapability, setActiveCapability] = useState(0)
   const [liked, setLiked] = useState(() => window.localStorage.getItem('portfolio-liked') === 'true')
 
   useEffect(() => {
@@ -273,21 +254,6 @@ function App() {
 
 
 
-  useEffect(() => {
-    const steps = document.querySelectorAll('[data-capability-step]')
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveCapability(Number(entry.target.dataset.capabilityStep))
-          }
-        })
-      },
-      { rootMargin: '-34% 0px -34% 0px', threshold: 0.12 },
-    )
-    steps.forEach((step) => observer.observe(step))
-    return () => observer.disconnect()
-  }, [])
 
 
 
@@ -350,68 +316,12 @@ function App() {
 
       <section className="services section-dark" id="services">
         <div className="content-wrap section-heading inverse" data-reveal>
-          <div><span className="section-kicker">03 / Capabilities</span><h2>From first sketch to <em>production.</em></h2></div>
-          <p>A focused technical partnership across product, engineering, AI and delivery.</p>
+          <div><span className="section-kicker">03 / Capabilities</span><h2>Built to hold up in <em>production.</em></h2></div>
+          <p>How I design systems that stay fast, secure and online, and how work moves safely from a commit to your users.</p>
         </div>
-        <div className="content-wrap build-ring-stage" data-reveal>
-          <div className="build-ring-center">
-            <span>What I build</span>
-            <strong>{projects.length}</strong>
-            <p>projects across SaaS, AI, EdTech and more</p>
-          </div>
-          <div className="build-ring">
-            {buildRing.map((item, index) => (
-              <a
-                className="ring-slot"
-                href={projectUrl(item)}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`${item.label}: open ${item.title}`}
-                style={{ '--angle': `${(index * 360) / buildRing.length}deg`, '--i': index, '--tilt': `${index % 2 ? 4 : -4}deg` }}
-                key={item.title}
-              >
-                <span className="ring-counter">
-                  <span className="ring-card">
-                    <img src={item.image} alt="" loading="lazy" />
-                    <span className="ring-label">{item.label}</span>
-                    <small>{item.title}</small>
-                  </span>
-                </span>
-              </a>
-            ))}
-          </div>
-        </div>
-        <div className="content-wrap capability-layout">
-          <aside className="capability-intro" data-reveal>
-            <span className="capability-label">A clear path from idea to impact</span>
-            <h3>One partner.<br />Every critical layer.</h3>
-            <p>Scroll through the journey to see how product thinking, engineering, AI and infrastructure connect into one dependable delivery process.</p>
-            <div className="capability-counter" aria-live="polite">
-              <strong>0{activeCapability + 1}</strong><span>/ 04</span>
-            </div>
-          </aside>
-
-          <div className="capability-journey">
-            <div className="capability-track" aria-hidden="true">
-              <span style={{ transform: `scaleY(${(activeCapability + 1) / capabilities.length})` }} />
-            </div>
-            {capabilities.map(({ icon: Icon, title, text, list, visual }, index) => (
-              <article
-                className={`capability-step ${index % 2 ? 'is-offset' : ''} ${activeCapability === index ? 'is-active' : ''}`}
-                key={title}
-                data-capability-step={index}
-                onMouseEnter={() => setActiveCapability(index)}
-              >
-                <div className="capability-node" aria-hidden="true"><span>{index + 1}</span></div>
-                <div className="capability-card">
-                  <img className="capability-visual" src={visual} alt="" loading="lazy" aria-hidden="true" />
-                  <div className="capability-top"><Icon weight="duotone" /><span>0{index + 1}</span></div>
-                  <h3>{title}</h3><p>{text}</p>
-                  <ul>{list.map((item) => <li key={item}><Check weight="bold" />{item}</li>)}</ul>
-                </div>
-              </article>
-            ))}
-          </div>
+        <div className="content-wrap">
+          <ProductionSystem />
+          <DeliveryPipeline />
         </div>
       </section>
 
