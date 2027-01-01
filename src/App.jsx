@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Code,
   ChatCircleText, Database, EnvelopeSimple, GithubLogo, List, MapPin,
   RocketLaunch, Sparkle, Star, ThumbsUp, X,
+  Brain, Browsers, CreditCard, Devices, FlowArrow, PlugsConnected,
+  Stack, TerminalWindow, Newspaper,
 } from '@phosphor-icons/react'
 
 const projects = [
@@ -66,12 +68,56 @@ const capabilities = [
 ]
 
 const aiServices = [
-  { title: 'AI & LLM integrations', text: 'Bring useful intelligence into products with assistants, agents, retrieval, and workflow automation.', tags: ['LLMs', 'RAG', 'AI agents'] },
-  { title: 'Web & mobile applications', text: 'Build polished customer experiences and internal tools that work naturally across phones and desktop screens.', tags: ['Web apps', 'Mobile', 'Dashboards'] },
-  { title: 'Desktop applications', text: 'Create focused desktop software that connects teams to their tools, data, and cloud services.', tags: ['Cross-platform', 'Workflows', 'Cloud-connected'] },
-  { title: 'Payments & commerce', text: 'Ship reliable checkout and billing flows with clear subscription, payment, and webhook handling.', tags: ['Stripe', 'SumUp', 'Subscriptions'] },
-  { title: 'Data, ML & analytics', text: 'Use Python, statistics, and practical machine learning to turn product data into useful decisions.', tags: ['Python', 'Model evaluation', 'Analytics'] },
-  { title: 'Cloud & MLOps', text: 'Take products from a working build to dependable production with deployment and operations foundations.', tags: ['AWS', 'Docker', 'CI/CD'] },
+  {
+    icon: Browsers, title: 'Full-stack web development',
+    text: 'I build responsive frontends, backend APIs and the databases behind them. For an ordering platform, that means connecting the customer’s cart to a live kitchen dashboard.',
+    tags: ['React / Next.js', 'Node.js', 'PostgreSQL', 'MongoDB'],
+  },
+  {
+    icon: Brain, title: 'AI & machine learning',
+    text: 'I prepare data, train models and test their predictions against real outcomes. For a retailer, that could mean forecasting demand for each store and tracking accuracy after launch.',
+    tags: ['Python', 'Forecasting', 'Model evaluation', 'MLOps'],
+  },
+  {
+    icon: TerminalWindow, title: 'PHP & Laravel',
+    text: 'I build Laravel applications and extend existing PHP systems. A custom admin portal can give staff different permissions to review orders, approve refunds and export reports.',
+    tags: ['PHP', 'Laravel', 'REST APIs', 'MySQL'],
+  },
+  {
+    icon: Newspaper, title: 'WordPress development',
+    text: 'I create custom WordPress themes and plugins so your team can publish pages, manage a catalog and take orders without editing code.',
+    tags: ['Custom themes', 'Plugins', 'WooCommerce'],
+  },
+  {
+    icon: FlowArrow, title: 'Workflow automation',
+    text: 'I connect the tools your team already uses. A single form submission can create a CRM record, assign a follow-up and send a personalized confirmation.',
+    tags: ['Webhooks', 'CRM sync', 'Scheduled jobs'],
+  },
+  {
+    icon: PlugsConnected, title: 'AI integrations',
+    text: 'I add AI features to existing software. A support assistant can search your documentation, draft a reply and link each answer to its source for review.',
+    tags: ['LLM APIs', 'Document search', 'AI agents'],
+  },
+  {
+    icon: CreditCard, title: 'Payment integrations',
+    text: 'I integrate Stripe, SumUp and other payment gateways. I connect checkout, recurring billing and refunds to your order records so payment status stays up to date.',
+    tags: ['Stripe', 'SumUp', 'Subscriptions', 'Webhooks'],
+  },
+  {
+    icon: Stack, title: 'SaaS products',
+    text: 'I build subscription software from the first working version through cloud deployment. Each customer gets a separate workspace with team roles, billing and usage limits.',
+    tags: ['Multi-tenancy', 'Access control', 'AWS', 'Docker'],
+  },
+  {
+    icon: Sparkle, title: 'AI products',
+    text: 'I build products around a specific AI task, such as turning uploaded documents into searchable reports. I design how users review results, correct mistakes and give feedback.',
+    tags: ['Prototypes', 'Generative AI', 'Human review'],
+  },
+  {
+    icon: Devices, title: 'Mobile & desktop apps',
+    text: 'I build apps that share data across devices. A field team can record updates on a phone while office staff track progress from a desktop dashboard.',
+    tags: ['Cross-platform apps', 'Cloud sync', 'Dashboards'],
+  },
 ]
 
 const navItems = ['About', 'Work', 'Services', 'Contact']
@@ -216,37 +262,88 @@ function HeroPhoneShowcase() {
   )
 }
 
-function AiEngineeringMap() {
+const serviceNumber = index => String(index + 1).padStart(2, '0')
+
+function ServiceOrbit({ icon: Icon }) {
   return (
-    <div className="content-wrap experience-showcase ai-map-showcase" data-reveal>
-      <div className="experience-heading ai-map-heading">
-        <div><span className="section-kicker">AI engineering / what I build</span><h3>One engineer. An entire product <em>ecosystem.</em></h3></div>
-        <p>From intelligent features to the apps and cloud systems that bring them to life.</p>
-      </div>
-      <div className="ai-map-shell">
-        <article className="ai-map-origin">
-          <span className="ai-origin-orbit" aria-hidden="true"><Sparkle weight="fill" /></span>
-          <span className="ai-origin-label">Your product partner</span>
-          <h4>AI Software<br /><em>Engineer</em></h4>
-          <p>Strategy, software, and AI brought together from first idea to production.</p>
-          <div className="ai-origin-flow"><span>IDEA</span><i /><span>PRODUCT</span><i /><span>LAUNCH</span></div>
-          <span className="ai-map-outbound" aria-hidden="true"><i /></span>
-        </article>
-        <div className="ai-map-branches" aria-label="AI engineering services">
-          <span className="ai-map-rail" aria-hidden="true"><i /></span>
-          {aiServices.map((service, index) => (
-            <article className="ai-service-branch" style={{ '--branch-delay': `${index * .22}s` }} key={service.title}>
-              <span className="ai-branch-node" aria-hidden="true"><i /></span>
-              <span className="ai-branch-index">0{index + 1}</span>
-              <div className="ai-branch-copy"><h4>{service.title}</h4><p>{service.text}</p></div>
-              <ul aria-label={`${service.title} tools and outcomes`}>
-                {service.tags.map((tag) => <li key={tag}>{tag}</li>)}
-              </ul>
-            </article>
+    <div className="service-orbit" aria-hidden="true">
+      <svg viewBox="-150 -150 300 300" fill="none" stroke="currentColor">
+        <circle r="144" strokeDasharray="1 6" opacity=".42" />
+        <circle r="131" opacity=".18" />
+        <g className="orbit-weave">
+          {Array.from({ length: 48 }, (_, i) => (
+            <ellipse key={i} rx="119" ry={73 + 15 * Math.sin(i * Math.PI / 8)}
+              transform={`rotate(${i * 3.75})`} strokeWidth=".8" opacity=".44" />
           ))}
-        </div>
-      </div>
+        </g>
+        <g className="orbit-track">
+          <circle cx="131" r="3.5" fill="currentColor" />
+          <circle cx="-131" r="2" fill="currentColor" />
+        </g>
+      </svg>
+      <span><Icon weight="duotone" /></span>
     </div>
+  )
+}
+
+function AiEngineeringMap() {
+  const [selected, setSelected] = useState(0)
+  const count = aiServices.length
+  const center = count * 30
+  const connections = aiServices.map((_, i) => {
+    const y = i * 60 + 30
+    return `M0 ${center} H24 C86 ${center} 34 ${y} 96 ${y} H120`
+  })
+
+  function selectService(index, button) {
+    setSelected(index)
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      requestAnimationFrame(() => {
+        const behavior = button.getBoundingClientRect().top < 0 ? 'instant' : 'auto'
+        button.scrollIntoView({ block: 'start', behavior })
+      })
+    }
+  }
+
+  return (
+    <section className="content-wrap ai-map-showcase" id="experience" aria-labelledby="experience-title" data-reveal>
+      <div className="ai-map-heading">
+        <div>
+          <span className="section-kicker">Experience / AI Software Engineer</span>
+          <h3 id="experience-title">What I can <em>build for you.</em></h3>
+        </div>
+        <p>I build complete products and add new capabilities to existing software. Select a service to see how.</p>
+      </div>
+      <div className="ai-map-shell" style={{ '--services': count }}>
+        <svg className="service-connections" viewBox={`0 0 120 ${count * 60}`} preserveAspectRatio="none" aria-hidden="true">
+          {connections.map(path => <path key={path} d={path} />)}
+          <path key={selected} d={connections[selected]} pathLength="1" className="is-current" />
+        </svg>
+        {aiServices.map(({ title, icon: Icon, text, tags }, i) => (
+          <Fragment key={title}>
+            <button type="button" className="service-option" aria-pressed={selected === i}
+              aria-controls="service-detail" onClick={event => selectService(i, event.currentTarget)}
+              style={{ '--row': i + 1 }}>
+              <span>{serviceNumber(i)}</span>
+              <Icon weight="duotone" aria-hidden="true" />
+              {title}
+              <ArrowUpRight aria-hidden="true" />
+            </button>
+            {selected === i && (
+              <article className="service-detail" id="service-detail" aria-labelledby="service-title">
+                <div className="service-counter" aria-hidden="true">{serviceNumber(i)} <span>/ {count}</span></div>
+                <ServiceOrbit icon={Icon} />
+                <div className="service-copy">
+                  <h4 id="service-title">{title}</h4>
+                  <p>{text}</p>
+                  <ul>{tags.map(tag => <li key={tag}>{tag}</li>)}</ul>
+                </div>
+              </article>
+            )}
+          </Fragment>
+        ))}
+      </div>
+    </section>
   )
 }
 
