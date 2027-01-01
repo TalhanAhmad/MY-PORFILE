@@ -1,12 +1,13 @@
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import {
-  ArrowLeft, ArrowRight, ArrowUpRight, Brain, Browsers, Code, CreditCard,
+  ArrowLeft, ArrowRight, ArrowUpRight, Brain, Browsers, CreditCard,
   Devices, FlowArrow, Newspaper, PlugsConnected, Sparkle, Stack, TerminalWindow,
 } from '@phosphor-icons/react'
 import {
   LaravelScene, WordPressScene, AutomationScene, AssistantScene,
   PaymentScene, SaaSScene, DocumentScene, DeviceScene,
 } from './ServiceScenes'
+import KineticFold from './KineticFold'
 import './engineering.css'
 
 function WebStack() {
@@ -166,28 +167,6 @@ function Keywords({ terms }) {
   return <ul className="engineering-terms">{terms.map(term => <li key={term}>{term}</li>)}</ul>
 }
 
-function ServiceOrbit() {
-  return (
-    <div className="service-orbit" aria-hidden="true">
-      <svg viewBox="-150 -150 300 300" fill="none" stroke="currentColor">
-        <circle r="144" strokeDasharray="1 6" opacity=".42" />
-        <circle r="131" opacity=".18" />
-        <g className="orbit-weave">
-          {Array.from({ length: 48 }, (_, i) => (
-            <ellipse key={i} rx="119" ry={73 + 15 * Math.sin(i * Math.PI / 8)}
-              transform={`rotate(${i * 3.75})`} strokeWidth=".8" opacity=".44" />
-          ))}
-        </g>
-        <g className="orbit-track">
-          <circle cx="131" r="3.5" fill="currentColor" />
-          <circle cx="-131" r="2" fill="currentColor" />
-        </g>
-      </svg>
-      <span><Code weight="bold" /></span>
-    </div>
-  )
-}
-
 const mobile = window.matchMedia('(max-width: 760px)')
 function subscribeMobile(notify) {
   mobile.addEventListener('change', notify)
@@ -205,7 +184,7 @@ const number = value => String(value).padStart(2, '0')
 function Overview() {
   return (
     <div className="map-overview">
-      <ServiceOrbit />
+      <KineticFold />
       <div>
         <h4>AI Software <em>Engineer</em></h4>
         <p>Explore a field to see what I build and the tools I use.</p>
