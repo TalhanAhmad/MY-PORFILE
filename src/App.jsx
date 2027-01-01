@@ -10,23 +10,23 @@ const projects = [
   { tag: 'SaaS · Restaurant Operations', title: 'OrderFront', summary: 'A restaurant ordering and operations platform with direct online ordering, QR table service, self-order kiosks, and business analytics.', image: '/project-orderfront.png', link: 'https://www.orderfront.de/', number: '01' },
   { tag: 'SaaS · AI Commerce', title: 'Funnelstudio', summary: 'An AI-powered commerce platform for creating, testing and launching high-converting pages in a brand’s own voice.', image: '/project-funnelstudio.png', link: 'https://funnelstudio.ai/', number: '02' },
   { tag: 'E-commerce · Analytics', title: 'ClearProfit', summary: 'A focused Shopify analytics dashboard that calculates true profit automatically by bringing revenue, costs and performance into one clear view.', image: '/project-clearprofit.png', link: 'https://clearprofit.app/', number: '03' },
-  { tag: 'EdTech · AI Tutoring', title: 'StudyStudio', summary: 'A 24/7 AI-powered study companion offering guided coursework, customizable tutoring and flexible learning support for students.', image: '/project-studystudio.png', link: 'https://studystudio.jerrizz.com/', number: '04', embed: false },
-  { tag: 'Interior Design · AI Platform', title: 'Veyah Studio', summary: 'A guided interior design platform combining AI visualization with designer-backed direction to turn inspiration into a practical room plan.', image: '/project-veyah-studio.png', link: 'https://veyah.studio/', number: '05', embed: false },
+  { tag: 'EdTech · AI Tutoring', title: 'StudyStudio', summary: 'A 24/7 AI-powered study companion offering guided coursework, customizable tutoring and flexible learning support for students.', image: '/project-studystudio.png', number: '04', accent: '#93e5a8' },
+  { tag: 'Interior Design · AI Platform', title: 'Veyah Studio', summary: 'A guided interior design platform combining AI visualization with designer-backed direction to turn inspiration into a practical room plan.', image: '/project-veyah-studio.png', link: 'https://veyah.studio/', number: '05', mobileImage: '/mobile/veyah.webp' },
   { tag: 'Fitness · Immersive Web', title: 'Spartan MMA Academy', summary: 'A high-impact training website for discovering combat programs, schedules and memberships, with a focused free-trial journey.', image: '/project-spartan-mma.png', link: 'https://spartans-omega.vercel.app/', repo: 'https://github.com/TalhanAhmad/Spartans', number: '06' },
   { tag: 'Platform · Full-stack', title: 'JKD Pakistan', summary: 'A complete digital platform with student and admin experiences built to scale an international sports organization.', image: '/project-jkd.png', link: 'https://www.jkdpakistan.org/', number: '07' },
   { tag: 'SaaS · Operations', title: 'Gym Management', summary: 'Membership, attendance and daily operations brought into one clear, reliable workspace.', image: '/project-gym.png', link: 'https://gym-management-system-qog2.vercel.app/login', number: '08' },
   { tag: 'EdTech · SaaS', title: 'School Management', summary: 'A connected academic operations suite for records, attendance, certificates and WhatsApp notifications.', image: '/project-school.png', link: 'https://school-management-system-sand-seven.vercel.app/login', number: '09' },
-  { tag: 'FinTech · Product', title: 'Apex App', summary: 'A secure investment platform for tracking transactions, managing portfolios and monitoring returns.', image: '/project-apex.png', link: 'https://admin.getapextoken.com/login', number: '10' },
-  { tag: 'Frontend · Authentication', title: 'Planto', summary: 'A polished, responsive authentication experience with a dreamy plant-inspired visual identity.', image: '/project-planto.png', link: 'https://planto-project-git-main-talha-ahmad.vercel.app/', repo: 'https://github.com/TalhanAhmad/Planto-Project', number: '11' },
-  { tag: 'E-commerce · Food Delivery', title: 'Tomato Food Delivery', summary: 'A responsive food-ordering experience with menu discovery, dish browsing and a streamlined shopping journey.', image: '/project-tomato-food-delivery.png', link: 'https://food-delivery-app-git-main-talha-ahmad.vercel.app/', repo: 'https://github.com/TalhanAhmad/Food-delivery-App-', number: '12' },
-  { tag: '3D · Interactive Web', title: 'Spylt 3D Experience', summary: 'An immersive product website blending bold art direction, motion and interactive 3D storytelling.', image: '/project-spylt-3d.png', link: 'https://3-d-website-git-main-talha-ahmad.vercel.app/', repo: 'https://github.com/TalhanAhmad/3D-Website', number: '13' },
-  { tag: 'EdTech · Medical Education', title: 'BASICS UK Academy', summary: 'An expert-led learning platform for PLAB, UKMLA, GMC registration and NHS career preparation.', image: '/project-basics-uk-academy.png', link: 'https://basics-uk-academy.vercel.app/', repo: 'https://github.com/TalhanAhmad/BASICS-UK-ACADEMY', number: '14' },
+  { tag: 'FinTech · Product', title: 'Apex App', summary: 'A secure investment platform for tracking transactions, managing portfolios and monitoring returns.', image: '/project-apex.png', number: '10', accent: '#ff8e89' },
+  { tag: 'Frontend · Authentication', title: 'Planto', summary: 'A polished, responsive authentication experience with a dreamy plant-inspired visual identity.', image: '/project-planto.png', link: 'https://planto-project-fawn.vercel.app/', repo: 'https://github.com/TalhanAhmad/Planto-Project', number: '11' },
+  { tag: 'E-commerce · Food Delivery', title: 'Tomato Food Delivery', summary: 'A responsive food-ordering experience with menu discovery, dish browsing and a streamlined shopping journey.', image: '/project-tomato-food-delivery.png', link: 'https://food-delivery-app-gilt.vercel.app/', repo: 'https://github.com/TalhanAhmad/Food-delivery-App-', number: '12' },
+  { tag: '3D · Interactive Web', title: 'Spylt 3D Experience', summary: 'An immersive product website blending bold art direction, motion and interactive 3D storytelling.', image: '/project-spylt-3d.png', link: 'https://3-d-website-dun-two.vercel.app/', repo: 'https://github.com/TalhanAhmad/3D-Website', number: '13', mobileImage: '/mobile/spylt.webp' },
+  { tag: 'EdTech · Medical Education', title: 'BASICS UK Academy', summary: 'An expert-led learning platform for PLAB, UKMLA, GMC registration and NHS career preparation.', image: '/project-basics-uk-academy.png', repo: 'https://github.com/TalhanAhmad/BASICS-UK-ACADEMY', number: '14', accent: '#84caff' },
   { tag: 'Real Estate · Luxury Property', title: 'Luxe Realty', summary: 'A refined property discovery experience showcasing exceptional residences in sought-after locations.', image: '/project-luxe-realty.jpg', link: 'https://real-state-lsdx.vercel.app/', repo: 'https://github.com/TalhanAhmad/Real-state', number: '15' },
   { tag: 'EdTech · Childcare Safety', title: 'Food Allergy Certified', summary: 'A trusted certification platform helping childcare centers create safer, allergy-aware environments for children and families.', image: '/project-food-allergy-certified.webp', link: 'https://archived-food.vercel.app/', repo: 'https://github.com/TalhanAhmad/FAC', number: '16', imageFit: 'contain' },
   { tag: 'Healthcare · Professional Services', title: 'Dr. Izza Khan', summary: 'A calm, approachable digital practice for discovering therapy services and booking confidential consultations.', image: '/project-dr-izza-khan.png', link: 'https://doctor-d9w8.vercel.app/', repo: 'https://github.com/TalhanAhmad/Doctor', number: '17', imageFit: 'contain' },
   { tag: 'Social Impact · Job Platform', title: 'Social Circle', summary: 'A purpose-led careers platform connecting professionals with meaningful roles across the social sector.', image: '/project-social-circle.png', link: 'https://social-circle.net/', number: '18', imageFit: 'contain', heroImageStyle: 'selected-work' },
   { tag: 'PropTech · SaaS', title: 'CashFlow Innovator', summary: 'An AI-enabled property operations workspace for managing residents, payments, teams and investment workflows.', image: '/project-cashflow-innovator.png', link: 'https://cashflowweb.vercel.app/', number: '19', imageFit: 'contain' },
-  { tag: 'Creative Agency · Brand Experience', title: 'Maison of Visuals', summary: 'A cinematic agency website presenting content strategy, production and social storytelling for global personal brands.', image: '/project-maison-of-visuals.png', link: 'https://client-0-2-678j.vercel.app/', number: '20' },
+  { tag: 'Creative Agency · Brand Experience', title: 'Maison of Visuals', summary: 'A cinematic agency website presenting content strategy, production and social storytelling for global personal brands.', image: '/project-maison-of-visuals.png', number: '20', accent: '#ffae66' },
   { tag: 'SaaS · Lead Generation', title: 'Prospector', summary: 'A focused prospecting product designed to help teams discover, organize and act on their next sales opportunities.', image: '/project-prospector.svg', link: 'https://getprospector.vercel.app/', number: '21' },
   { tag: 'Home Services · Renovation', title: 'Bath Reno', summary: 'An AI-powered bathroom renovation platform for visualising designs, comparing transformations and getting real-time pricing.', image: '/project-bath-reno.png', link: 'https://www.bathreno.ie/', number: '22' },
 ]
@@ -125,9 +125,31 @@ function HeroPrompt() {
   )
 }
 
-function PhoneProjectPreview({ project, offset }) {
+// Some projects are archived or prohibit cross-origin frames.
+function canEmbed(project) {
+  return Boolean(project.link && !project.mobileImage)
+}
+
+function projectUrl(project) {
+  return project.link || project.repo || project.image
+}
+
+function ProjectOverview({ project }) {
+  return (
+    <div className="phone-overview" style={{ '--project-accent': project.accent }}>
+      <small>{project.tag}</small>
+      <h3>{project.title}</h3>
+      <img src={project.image} alt={`${project.title} project screenshot`} />
+      <p>{project.summary}</p>
+      <ul>{projectStacks[project.title]?.map(skill => <li key={skill}>{skill}</li>)}</ul>
+    </div>
+  )
+}
+
+function PhoneProjectPreview({ project, offset, overview }) {
   const screenRef = useRef(null)
   const frameRef = useRef(null)
+  const showFrame = canEmbed(project) && !overview
 
   useEffect(() => {
     const screen = screenRef.current
@@ -135,8 +157,8 @@ function PhoneProjectPreview({ project, offset }) {
     if (!screen || !frame) return undefined
 
     const fitFrame = () => {
-      const scale = screen.clientWidth / 430
-      if (!scale) return
+      const scale = screen.clientWidth / frame.offsetWidth
+      if (!Number.isFinite(scale) || !scale) return
       frame.style.transform = `scale(${scale})`
       frame.style.height = `${screen.clientHeight / scale}px`
     }
@@ -144,22 +166,28 @@ function PhoneProjectPreview({ project, offset }) {
     observer.observe(screen)
     fitFrame()
     return () => observer.disconnect()
-  }, [project.title])
+  }, [showFrame])
 
   return (
     <article className={`hero-phone-card ${offset === 0 ? 'is-active' : offset < 0 ? 'is-previous' : 'is-next'}`}>
       <div className="hero-phone-frame">
         <span className="hero-phone-island" aria-hidden="true" />
-        <a className="hero-phone-open" href={project.link} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} website in a new tab`} title={`Open ${project.title}`}>
+        <a className="hero-phone-open" href={projectUrl(project)} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} in a new tab`} title={`Open ${project.title}`}>
           <ArrowUpRight weight="bold" />
         </a>
         <div className="hero-phone-screen" ref={screenRef}>
-          <img className="hero-phone-poster" src={project.image} alt="" />
-          {project.embed === false ? (
-            <img className="hero-phone-fallback" src={project.image} alt={`${project.title} preview`} />
-          ) : (
+          <div className="phone-local" aria-hidden={showFrame} inert={showFrame}
+            tabIndex={showFrame ? undefined : 0} aria-label={`${project.title} preview`}>
+            {project.mobileImage ? (
+              <img className="phone-capture" src={project.mobileImage} alt={`${project.title} mobile preview`} />
+            ) : (
+              <ProjectOverview project={project} />
+            )}
+          </div>
+          {showFrame && (
             <iframe
               ref={frameRef}
+              onLoad={event => event.currentTarget.classList.add('is-loaded')}
               src={project.link}
               title={`${project.title} mobile website preview`}
               loading={offset === 0 ? 'eager' : 'lazy'}
@@ -174,8 +202,10 @@ function PhoneProjectPreview({ project, offset }) {
 
 function HeroPhoneShowcase() {
   const [activeIndex, setActiveIndex] = useState(0)
+  const [overview, setOverview] = useState(false)
   const activeProject = projects[activeIndex]
   const shiftProject = (direction) => {
+    setOverview(false)
     setActiveIndex((index) => (index + direction + projects.length) % projects.length)
   }
   const previewItems = [-1, 0, 1].map((offset) => {
@@ -187,7 +217,7 @@ function HeroPhoneShowcase() {
     <div className="hero-phone-showcase hero-enter hero-enter-four" role="region" aria-label="Scrollable mobile previews of selected projects">
       <div className="hero-phone-stage">
         {previewItems.map(({ project, offset }) => (
-          <PhoneProjectPreview key={project.title} project={project} offset={offset} />
+          <PhoneProjectPreview key={project.title} project={project} offset={offset} overview={overview && offset === 0} />
         ))}
       </div>
       <div className="hero-phone-controls">
@@ -196,14 +226,23 @@ function HeroPhoneShowcase() {
         </button>
         <div className="hero-phone-caption" aria-live="polite">
           <span>{String(activeIndex + 1).padStart(2, '0')} <i /> {String(projects.length).padStart(2, '0')}</span>
-          <a href={activeProject.link} target="_blank" rel="noreferrer">{activeProject.title} <ArrowUpRight weight="bold" /></a>
+          <a href={projectUrl(activeProject)} target="_blank" rel="noreferrer">{activeProject.title} <ArrowUpRight weight="bold" /></a>
           <small>{activeProject.tag}</small>
         </div>
         <button type="button" className="hero-phone-arrow" onClick={() => shiftProject(1)} aria-label="Next project">
           <ArrowRight weight="bold" />
         </button>
       </div>
-      <p className="hero-phone-hint">Scroll inside a phone to explore · use arrows to switch projects</p>
+      <div className="hero-phone-hint">
+        {canEmbed(activeProject) ? (
+          <>
+            Scroll inside the phone ·{' '}
+            <button type="button" onClick={() => setOverview(value => !value)}>
+              {overview ? 'Show live site' : 'View project overview'}
+            </button>
+          </>
+        ) : activeProject.mobileImage ? 'Scroll to explore the mobile preview' : 'Project overview'}
+      </div>
     </div>
   )
 }
@@ -318,7 +357,7 @@ function App() {
         </div>
         <div className="content-wrap project-grid" aria-live="polite">
           {featuredProjects.map((project) => (
-            <a className="project-card" href={project.link} target="_blank" rel="noreferrer" key={`${project.title}-${projectIndex}`}>
+            <a className="project-card" href={projectUrl(project)} target="_blank" rel="noreferrer" key={`${project.title}-${projectIndex}`}>
               <div className={`project-image-wrap ${project.imageFit === 'contain' ? 'project-image-contain' : ''}`}><img src={project.image} alt={`${project.title} interface`} /></div>
               <div className="project-meta"><span>{project.number}</span><div><small>{project.tag}</small><h3>{project.title}</h3><p>{project.summary}</p>{projectStacks[project.title] && <span className="project-stack">{projectStacks[project.title].join(' · ')}</span>}</div><ArrowUpRight /></div>
             </a>
@@ -335,16 +374,16 @@ function App() {
           <div className="build-ring-center">
             <span>What I build</span>
             <strong>{projects.length}</strong>
-            <p>live products across SaaS, AI, EdTech and more</p>
+            <p>projects across SaaS, AI, EdTech and more</p>
           </div>
           <div className="build-ring">
             {buildRing.map((item, index) => (
               <a
                 className="ring-slot"
-                href={item.link}
+                href={projectUrl(item)}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`${item.label}: open ${item.title} live site`}
+                aria-label={`${item.label}: open ${item.title}`}
                 style={{ '--angle': `${(index * 360) / buildRing.length}deg`, '--i': index, '--tilt': `${index % 2 ? 4 : -4}deg` }}
                 key={item.title}
               >
