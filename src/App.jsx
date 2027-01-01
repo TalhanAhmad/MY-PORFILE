@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Code,
   ChatCircleText, Database, EnvelopeSimple, GithubLogo, List, MapPin,
   RocketLaunch, Sparkle, Star, ThumbsUp, X,
 } from '@phosphor-icons/react'
 import EngineeringExperience from './EngineeringExperience'
+import CaseStudies from './CaseStudies'
 
 const projects = [
   { tag: 'SaaS · Restaurant Operations', title: 'OrderFront', summary: 'A restaurant ordering and operations platform with direct online ordering, QR table service, self-order kiosks, and business analytics.', image: '/project-orderfront.png', link: 'https://www.orderfront.de/', number: '01' },
@@ -249,10 +250,8 @@ function HeroPhoneShowcase() {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [projectIndex, setProjectIndex] = useState(0)
   const [activeCapability, setActiveCapability] = useState(0)
   const [liked, setLiked] = useState(() => window.localStorage.getItem('portfolio-liked') === 'true')
-  const featuredProjects = useMemo(() => projects.map((_, index) => projects[(projectIndex + index) % projects.length]).slice(0, 2), [projectIndex])
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -347,23 +346,7 @@ function App() {
         <EngineeringExperience />
       </section>
 
-      <section className="work section-light" id="work">
-        <div className="content-wrap section-heading" data-reveal>
-          <div><span className="section-kicker dark-kicker">02 / Selected work</span><h2>Products built for the <em>real world.</em></h2></div>
-          <div className="slider-controls">
-            <button type="button" aria-label="Previous projects" onClick={() => setProjectIndex((index) => (index - 1 + projects.length) % projects.length)}><ArrowLeft /></button>
-            <button type="button" aria-label="Next projects" onClick={() => setProjectIndex((index) => (index + 1) % projects.length)}><ArrowRight /></button>
-          </div>
-        </div>
-        <div className="content-wrap project-grid" aria-live="polite">
-          {featuredProjects.map((project) => (
-            <a className="project-card" href={projectUrl(project)} target="_blank" rel="noreferrer" key={`${project.title}-${projectIndex}`}>
-              <div className={`project-image-wrap ${project.imageFit === 'contain' ? 'project-image-contain' : ''}`}><img src={project.image} alt={`${project.title} interface`} /></div>
-              <div className="project-meta"><span>{project.number}</span><div><small>{project.tag}</small><h3>{project.title}</h3><p>{project.summary}</p>{projectStacks[project.title] && <span className="project-stack">{projectStacks[project.title].join(' · ')}</span>}</div><ArrowUpRight /></div>
-            </a>
-          ))}
-        </div>
-      </section>
+      <CaseStudies projects={projects} stacks={projectStacks} />
 
       <section className="services section-dark" id="services">
         <div className="content-wrap section-heading inverse" data-reveal>
