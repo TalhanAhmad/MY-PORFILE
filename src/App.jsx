@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
-  ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Code,
-  ChatCircleText, Database, EnvelopeSimple, GithubLogo, List, MapPin,
+  ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Check, Code, Copy,
+  ChatCircleText, Database, EnvelopeSimple, GithubLogo, List, MapPin, Phone,
   RocketLaunch, Sparkle, Star, ThumbsUp, X,
 } from '@phosphor-icons/react'
 // Sections below the hero load as separate chunks right after first paint,
@@ -51,6 +51,54 @@ function DeskItem({ a, r, tilt, i, children }) {
     </span>
   )
 }
+const contact = {
+  email: 'zablerkhanahmad@gmail.com',
+  phone: '+92 317 0259926',
+  phoneHref: 'tel:+923170259926',
+  upwork: 'https://www.upwork.com/freelancers/usertalhan',
+}
+
+function ContactCards() {
+  const [copied, setCopied] = useState(false)
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contact.email)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 1800)
+    } catch {
+      window.location.href = `mailto:${contact.email}`
+    }
+  }
+  return (
+    <div className="content-wrap contact-cards" data-reveal>
+      <div className="contact-card">
+        <a className="contact-card-link" href={`mailto:${contact.email}`}>
+          <span className="contact-card-icon"><EnvelopeSimple weight="duotone" /></span>
+          <span className="contact-card-text"><small>Email</small><strong className="is-wrap">{contact.email.split('@')[0]}<wbr />@{contact.email.split('@')[1]}</strong></span>
+          <ArrowUpRight className="contact-card-arrow" />
+        </a>
+        <button type="button" className="contact-copy" onClick={copyEmail} aria-label={copied ? 'Email copied' : 'Copy email address'}>
+          {copied ? <Check weight="bold" /> : <Copy weight="bold" />}<span>{copied ? 'Copied' : 'Copy'}</span>
+        </button>
+      </div>
+      <div className="contact-card">
+        <a className="contact-card-link" href={contact.phoneHref}>
+          <span className="contact-card-icon"><Phone weight="duotone" /></span>
+          <span className="contact-card-text"><small>Phone</small><strong>{contact.phone}</strong></span>
+          <ArrowUpRight className="contact-card-arrow" />
+        </a>
+      </div>
+      <div className="contact-card is-primary">
+        <a className="contact-card-link" href={contact.upwork} target="_blank" rel="noreferrer">
+          <span className="contact-card-icon"><Briefcase weight="duotone" /></span>
+          <span className="contact-card-text"><small>Hire me on Upwork</small><strong>View my Upwork profile</strong></span>
+          <ArrowUpRight className="contact-card-arrow" />
+        </a>
+      </div>
+    </div>
+  )
+}
+
 const navItems = ['About', 'Work', 'Services', 'Contact']
 
 const projectStacks = {
@@ -458,16 +506,17 @@ function App() {
           </ul>
           <i aria-hidden="true" />
           <p className="together-result">One complete product</p>
-          <p className="together-invite">Let’s build it together. Message me on Upwork to get started.</p>
+          <p className="together-invite">Let’s build it together. <a href={contact.upwork} target="_blank" rel="noreferrer">Message me on Upwork</a> to get started.</p>
         </div>
       </section>
       <section className="contact section-dark" id="contact">
         <div className="content-wrap contact-top" data-reveal>
           <div><span className="section-kicker">06 / Start a project</span><h2>Let’s build something <em>worth using.</em></h2></div>
           <div className="contact-details">
-            <span><ChatCircleText />Message me on Upwork to start your project</span><span><MapPin />Peshawar, Pakistan · Working worldwide</span>
+            <a href={contact.upwork} target="_blank" rel="noreferrer"><ChatCircleText />Message me on Upwork to start your project</a><span><MapPin />Peshawar, Pakistan · Working worldwide</span>
           </div>
         </div>
+        <ContactCards />
         <footer className="content-wrap"><div><span>© {new Date().getFullYear()} Talha Ahmad Awan</span><button className="footer-like" type="button" aria-pressed={liked} onClick={() => setLiked((value) => !value)}><ThumbsUp weight={liked ? 'fill' : 'regular'} />{liked ? 'Liked' : 'Like'}</button><a href="#top">Back to top <ArrowUpRight /></a></div><strong aria-hidden="true">TALHA.</strong></footer>
       </section>
     </main>
