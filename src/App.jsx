@@ -1,13 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import {
   ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, Code,
   ChatCircleText, Database, EnvelopeSimple, GithubLogo, List, MapPin,
   RocketLaunch, Sparkle, Star, ThumbsUp, X,
 } from '@phosphor-icons/react'
-import EngineeringExperience from './EngineeringExperience'
-import CaseStudies from './CaseStudies'
-import ProductionSystem from './ProductionSystem'
-import DeliveryPipeline from './DeliveryPipeline'
+// Sections below the hero load as separate chunks right after first paint,
+// so the opening screen does not wait for their animation code.
+const EngineeringExperience = lazy(() => import('./EngineeringExperience'))
+const CaseStudies = lazy(() => import('./CaseStudies'))
+const ProductionSystem = lazy(() => import('./ProductionSystem'))
+const DeliveryPipeline = lazy(() => import('./DeliveryPipeline'))
 
 const projects = [
   { tag: 'SaaS · Restaurant Operations', title: 'OrderFront', summary: 'A restaurant ordering and operations platform with direct online ordering, QR table service, self-order kiosks, and business analytics.', image: '/project-orderfront.png', link: 'https://www.orderfront.de/', number: '01' },
@@ -242,9 +244,31 @@ function App() {
       }),
       { threshold: 0.14 },
     )
-    const elements = document.querySelectorAll('[data-reveal]')
-    elements.forEach((element) => observer.observe(element))
-    return () => observer.disconnect()
+    const observe = () => document.querySelectorAll('[data-reveal]:not([data-observed])').forEach((element) => {
+      element.setAttribute('data-observed', '')
+      observer.observe(element)
+    })
+    observe()
+    // Lazy sections mount later; watch for their reveal targets too.
+    const mutations = new MutationObserver(observe)
+    mutations.observe(document.body, { childList: true, subtree: true })
+    return () => { observer.disconnect(); mutations.disconnect() }
+  }, [])
+
+  // A link such as /#work may be opened before its section has loaded;
+  // jump to it once the lazy sections are in place.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (!id) return
+    let tries = 0
+    const timer = setInterval(() => {
+      const target = document.getElementById(id)
+      if (target && target.childElementCount > 0) {
+        target.scrollIntoView()
+        clearInterval(timer)
+      } else if (++tries > 40) clearInterval(timer)
+    }, 100)
+    return () => clearInterval(timer)
   }, [])
 
   useEffect(() => {
@@ -309,10 +333,14 @@ function App() {
             </div>
           </div>
         </div>
-        <EngineeringExperience />
+        <Suspense fallback={<div className="content-wrap engineering" id="experience" style={{ minHeight: '60rem' }} />}>
+          <EngineeringExperience />
+        </Suspense>
       </section>
 
-      <CaseStudies projects={projects} stacks={projectStacks} />
+      <Suspense fallback={<section className="work section-light" id="work" style={{ minHeight: '100vh' }} />}>
+        <CaseStudies projects={projects} stacks={projectStacks} />
+      </Suspense>
 
       <section className="services section-dark" id="services">
         <div className="content-wrap section-heading inverse" data-reveal>
@@ -320,8 +348,10 @@ function App() {
           <p>How I design systems that stay fast, secure and online, and how work moves safely from a commit to your users.</p>
         </div>
         <div className="content-wrap">
-          <ProductionSystem />
-          <DeliveryPipeline />
+          <Suspense fallback={<div style={{ minHeight: '60rem' }} />}>
+            <ProductionSystem />
+            <DeliveryPipeline />
+          </Suspense>
         </div>
       </section>
 
